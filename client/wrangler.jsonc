@@ -1,0 +1,15 @@
+{
+  // Cloudflare frontend deploy config — committed to the repo, NOT wired by hand
+  // in the dashboard (LESSONS #25). "single-page-application" serves index.html
+  // for deep links so /login etc. don't 404.
+  //
+  // Stored images/files must be loaded from the API origin or R2 (see
+  // serverAssetUrl in src/api/client.js), NEVER as a relative path off this
+  // origin — a missing relative asset would be answered with the HTML shell.
+  "name": "ohanafoundry-client",
+  "compatibility_date": "2026-01-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}

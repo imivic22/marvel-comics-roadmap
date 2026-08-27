@@ -1,0 +1,42 @@
+{
+  "name": "ohanafoundry-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "OhanaFoundry client template — API server (Express + Postgres)",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "migrate": "node db/migrate.js",
+    "smoke": "node smoke-test.js",
+    "backup": "node robots/backup.js",
+    "monitor": "node robots/monitor.js",
+    "restore-drill": "node robots/restore-drill.js",
+    "report": "node robots/report.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.637.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "file-type": "16.5.4",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.1",
+    "pg": "^8.12.0",
+    "resend": "^4.0.0",
+    "sharp": "^0.33.5",
+    "web-push": "^3.6.7"
+  },
+  "optionalDependencies": {
+    "firebase-admin": "13.4.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}

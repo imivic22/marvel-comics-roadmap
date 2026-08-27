@@ -1,0 +1,24 @@
+# Local development database. Gives you a Postgres that matches production, so
+# "runs on my machine" means the same engine as the live site.
+#
+#   docker compose up -d
+#   # then in .env:  DATABASE_URL=postgres://postgres:postgres@localhost:5433/app
+#   # then: (server) npm run migrate && npm run dev   and   (client) npm run dev
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: app
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:

@@ -1,0 +1,23 @@
+/* Base styles — the paste-up palette from the wireframe. The full visual
+   system (halftone texture, display type, road styling) lands in Stage 3-7
+   per the creative brief; this is the minimal boot base. */
+:root {
+  --paper: #f3e9d2;
+  --paper-deep: #e9dcba;
+  --ink: #211a14;
+  --red: #c92f1e;
+  --blue: #1e5aa8;
+  --yellow: #f2b705;
+  --green: #2e7d46;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+}
+button:focus-visible, a:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

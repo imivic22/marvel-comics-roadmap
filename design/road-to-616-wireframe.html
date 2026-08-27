@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Road to 616 — wireframe v0.2</title>
+<style>
+:root{
+  --paper:#f3e9d2;
+  --paper-deep:#e9dcba;
+  --ink:#211a14;
+  --red:#c92f1e;
+  --blue:#1e5aa8;
+  --yellow:#f2b705;
+  --green:#2e7d46;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:Georgia,'Times New Roman',serif;
+  background-image:radial-gradient(rgba(33,26,20,.06) 1px, transparent 1.4px);
+  background-size:7px 7px;
+}
+.disp{font-family:Impact,Haettenschweiler,'Arial Black',sans-serif;text-transform:uppercase;letter-spacing:.5px;font-weight:400}
+.meta{font-family:'Courier New',monospace;font-size:11px;letter-spacing:.4px;text-transform:uppercase}
+button{font:inherit;color:inherit}
+button:focus-visible,.hcard:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+
+/* ---------- front door ---------- */
+.topline{opacity:.65;text-align:center;margin-bottom:18px}
+.masthead{text-align:center;margin-bottom:26px}
+.masthead h1{font-size:clamp(46px,9vw,86px);margin:0;line-height:.95;text-shadow:4px 4px 0 var(--red)}
+.masthead .sub{margin-top:10px;opacity:.8}
+
+.fullroad{display:block;width:100%;text-align:left;cursor:pointer;background:var(--yellow);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:18px 20px;margin:0 0 34px;transition:transform .12s,box-shadow .12s}
+.fullroad:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.fullroad .fr-eyebrow{display:block;margin-bottom:6px}
+.fullroad .fr-title{display:block;font-size:clamp(26px,5vw,40px);line-height:1}
+.fullroad .fr-sub{display:block;margin:8px 0 10px;font-size:15px;max-width:56ch}
+.fullroad .fr-cta{display:inline-block;background:var(--ink);color:var(--paper);padding:6px 10px}
+
+.divider{display:flex;align-items:center;gap:14px;margin:6px 0 6px}
+.divider:before,.divider:after{content:"";flex:1;border-top:3px solid var(--ink)}
+.divider span{font-size:20px}
+.hint{text-align:center;opacity:.7;margin:6px 0 20px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:18px}
+.hcard{background:none;border:0;padding:0;text-align:left;cursor:pointer;display:block}
+.hcard:hover .hcover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.hcover{position:relative;aspect-ratio:2/3;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s;
+  background:
+    radial-gradient(circle at 70% 26%, var(--hc) 0 24%, transparent 24.5%),
+    linear-gradient(115deg, transparent 58%, var(--hc) 58%),
+    var(--paper-deep);
+}
+.corner{position:absolute;top:6px;left:6px;width:28px;border:2px solid var(--ink);background:var(--paper);text-align:center;padding:2px 0;line-height:1.2}
+.corner b{display:block;font-size:11px}
+.corner span{font-size:8px;font-family:'Courier New',monospace}
+.ph{position:absolute;left:-4px;right:-4px;top:56%;transform:rotate(-6deg);text-align:center;font-family:'Courier New',monospace;font-size:8.5px;letter-spacing:.4px;background:rgba(243,233,210,.9);border-top:1px dashed var(--ink);border-bottom:1px dashed var(--ink);padding:3px 2px}
+.nameplate{background:var(--ink);color:var(--paper);padding:7px 9px;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.chip{width:12px;height:12px;border:2px solid var(--paper);background:var(--hc);flex:0 0 auto}
+.hmeta{padding:5px 1px 0;opacity:.75}
+
+.locked{cursor:not-allowed}
+.locked .hcover{filter:grayscale(1);border-style:dashed;box-shadow:none}
+.locknote{position:absolute;inset:auto 6px 26%;text-align:center;font-family:'Courier New',monospace;font-size:9.5px;background:rgba(243,233,210,.92);border:1.5px solid var(--ink);padding:5px 4px;line-height:1.45}
+
+.prologue{margin-top:30px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:9px 4px;text-align:center;opacity:.8}
+.credits{margin-top:14px;text-align:center;opacity:.55;font-size:10px}
+
+/* ---------- authentic cover bits ---------- */
+.slogo{position:absolute;top:4px;left:38px;right:5px;font-size:11px;line-height:1.05;text-align:right;letter-spacing:.3px;text-shadow:1.5px 1.5px 0 var(--paper)}
+.t-w .slogo{font-size:9px}
+.t-c .slogo{display:none}
+.seal{position:absolute;top:46px;left:8px;width:22px;height:22px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);font-family:'Courier New',monospace;font-size:7px;display:flex;align-items:center;justify-content:center;text-transform:uppercase}
+.t-w .seal,.t-c .seal{display:none}
+.burst{position:absolute;bottom:24px;right:-8px;background:var(--yellow);border:2px solid var(--ink);padding:5px 8px;transform:rotate(-6deg);font-size:9px;letter-spacing:.5px;clip-path:polygon(4% 12%,12% 0,88% 4%,100% 16%,96% 88%,86% 100%,10% 96%,0 82%)}
+.teamtag{background:var(--paper);color:var(--ink);padding:1px 4px;font-size:8px;border:1.5px solid var(--paper)}
+.rlinks{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap}
+.rlinks span{border:1.5px solid var(--ink);background:var(--paper);padding:2px 6px;font-size:8.5px;font-family:'Courier New',monospace;letter-spacing:.3px;text-transform:uppercase}
+.flagbtn{background:none;border:0;padding:2px 0;margin-top:4px;cursor:pointer;font-family:'Courier New',monospace;font-size:9px;letter-spacing:.4px;text-transform:uppercase;opacity:.55;text-decoration:underline}
+.flagbtn:hover{opacity:1;color:var(--red)}
+
+/* ---------- feedback desk ---------- */
+.fbbar{margin-top:26px;border:3px solid var(--ink);background:var(--paper-deep);box-shadow:4px 4px 0 var(--ink);padding:12px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.fbbar .disp{font-size:17px}
+.fbbar button{margin-left:auto;background:var(--red);color:#fff;border:2px solid var(--ink);padding:7px 11px;cursor:pointer}
+.fbwrap{position:fixed;inset:0;background:rgba(33,26,20,.55);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
+.fbcard{background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);max-width:430px;width:100%;padding:18px}
+.fbcard h2{margin:0 0 4px;font-size:22px}
+.fbcard label{display:block;margin:10px 0 3px}
+.fbcard input[type=text],.fbcard textarea,.fbcard select{width:100%;border:2px solid var(--ink);background:#fffdf5;padding:7px;font:inherit;font-size:14px}
+.fbcard textarea{min-height:74px;resize:vertical}
+.fbrow{display:flex;gap:8px;margin-top:14px}
+.fbrow .send{background:var(--green);color:#fff;border:2px solid var(--ink);padding:8px 12px;cursor:pointer}
+.fbrow .cancel{background:var(--paper-deep);border:2px solid var(--ink);padding:8px 12px;cursor:pointer}
+.fbnote{margin-top:10px;opacity:.6}
+.fbok{border:2px dashed var(--green);color:var(--green);padding:8px;text-align:center;margin-top:12px}
+
+/* ---------- map view ---------- */
+.topbar{position:sticky;top:0;z-index:6;background:var(--paper);border-bottom:3px solid var(--ink);display:flex;align-items:center;gap:14px;padding:10px 4px;flex-wrap:wrap}
+.back{background:var(--ink);color:var(--paper);border:0;padding:7px 11px;cursor:pointer}
+.era .era-title{font-size:clamp(17px,3.4vw,24px);line-height:1}
+.progress{margin-left:auto;min-width:190px;flex:0 1 250px}
+.bar{height:12px;border:2px solid var(--ink);background:var(--paper-deep);position:relative;margin-top:4px}
+.bar i{position:absolute;top:0;bottom:0;left:0;background:var(--green)}
+
+.laneBanner{display:flex;align-items:center;gap:10px;border:3px solid var(--ink);background:var(--paper-deep);box-shadow:4px 4px 0 var(--ink);padding:9px 12px;margin:16px 0 4px;flex-wrap:wrap}
+.laneBanner .chip{border-color:var(--ink)}
+.laneBanner .lname{font-size:19px}
+.laneBanner .lsub{opacity:.65}
+.toggle{margin-left:auto;background:var(--paper);border:2px solid var(--ink);padding:6px 9px;cursor:pointer}
+.toggle:hover{background:var(--yellow)}
+
+.legend{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:16px 0 4px;opacity:.85}
+.lg{display:flex;align-items:center;gap:6px}
+.sq{border:2px solid var(--ink);background:var(--paper-deep);display:inline-block}
+.sq.e{width:16px;height:22px}.sq.w{width:12px;height:17px}.sq.c{width:9px;height:13px}
+.star{width:16px;height:16px;background:var(--yellow);border:2px solid var(--ink);clip-path:polygon(50% 0,63% 34%,100% 38%,72% 60%,82% 100%,50% 76%,18% 100%,28% 60%,0 38%,37% 34%)}
+.pindot{width:14px;height:14px;border-radius:50%;background:var(--red);border:2px solid var(--ink)}
+
+.trail{position:relative;margin-top:26px}
+#roadSvg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.node{position:relative;z-index:1;margin-bottom:36px;width:max-content;max-width:78%}
+.p0{margin-left:4%}.p1{margin-left:34%}.p2{margin-left:56%}.p3{margin-left:28%}
+.ncover{position:relative;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);cursor:pointer;background:
+    radial-gradient(circle at 68% 28%, var(--nc) 0 24%, transparent 24.5%),
+    linear-gradient(115deg, transparent 58%, var(--nc) 58%),
+    var(--paper-deep);}
+.t-e .ncover{width:116px;height:172px}
+.t-w .ncover{width:88px;height:130px}
+.t-c .ncover{width:66px;height:98px}
+.abbr{position:absolute;left:0;right:0;top:34%;text-align:center;font-size:26px;text-shadow:2px 2px 0 var(--paper)}
+.t-w .abbr{font-size:20px}.t-c .abbr{font-size:15px;top:30%}
+.datestrip{position:absolute;left:-3px;right:-3px;bottom:-3px;background:var(--ink);color:var(--paper);font-family:'Courier New',monospace;font-size:9px;text-align:center;padding:2px 0;letter-spacing:.4px}
+.nmeta{margin-top:9px;opacity:.75}
+.nblurb{font-style:italic;font-size:13px;max-width:190px;margin-top:2px}
+.stamp{position:absolute;left:-8%;right:-8%;top:36%;transform:rotate(-12deg);border:3px solid var(--red);color:var(--red);text-align:center;font-size:15px;letter-spacing:3px;background:rgba(243,233,210,.75);padding:2px 0;pointer-events:none}
+.t-c .stamp{font-size:11px;letter-spacing:2px}
+.dimmed{opacity:.18;filter:grayscale(1)}
+.node,.ncover{transition:opacity .25s,filter .25s,box-shadow .25s}
+.lanemark .ncover{box-shadow:0 0 0 4px var(--lane),4px 4px 0 var(--ink)}
+.event .ncover{outline:3px solid var(--yellow);outline-offset:3px}
+.eburst{position:absolute;width:56px;height:56px;top:-24px;left:-26px;background:var(--yellow);border:2px solid var(--ink);clip-path:polygon(50% 0,63% 34%,100% 38%,72% 60%,82% 100%,50% 76%,18% 100%,28% 60%,0 38%,37% 34%);z-index:2}
+.eflag{display:inline-block;background:var(--yellow);border:2px solid var(--ink);padding:2px 6px;margin-top:6px}
+.pin{position:absolute;top:-30px;right:-46px;z-index:3;width:84px;height:84px;border-radius:50%;background:var(--red);border:3px solid var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.1;padding:8px;box-shadow:3px 3px 0 var(--ink);animation:bob 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.footnote{margin-top:34px;text-align:center;opacity:.6}
+
+@media (max-width:640px){
+  .grid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
+  .p0{margin-left:1%}.p1{margin-left:24%}.p2{margin-left:42%}.p3{margin-left:20%}
+  .t-e .ncover{width:98px;height:146px}
+  .t-w .ncover{width:76px;height:112px}
+  .t-c .ncover{width:58px;height:86px}
+  .pin{width:70px;height:70px;font-size:10px;right:-30px}
+  .nblurb{max-width:150px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important;animation:none !important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ============ FRONT DOOR ============ -->
+<section id="door">
+  <div class="meta topline">Wireframe v0.2 · Paste-up board · Placeholder art — real covers come from the Marvel API</div>
+  <header class="masthead">
+    <h1 class="disp">Road to 616</h1>
+    <div class="meta sub">Working title · A reading map of the Marvel universe · Every issue, one road</div>
+  </header>
+
+  <button class="fullroad" onclick="openMap(null)">
+    <span class="meta fr-eyebrow">The completionist door</span>
+    <span class="disp fr-title">Walk the full road</span>
+    <span class="fr-sub">Every issue in publication order, start to finish. The road begins with Fantastic Four #1, November 1961.</span>
+    <span class="meta fr-cta">Start walking →</span>
+  </button>
+
+  <div class="divider"><span class="disp">or follow a hero</span></div>
+  <div class="meta hint">Each door is a debut cover. Open one to light that hero's lane on the same road.</div>
+
+  <div class="grid" id="heroGrid"></div>
+
+  <div class="prologue meta">Prologue shelf · 1939–1961 · Timely &amp; Atlas back-matter · optional · coming later</div>
+  <div class="meta credits">This wireframe uses no Marvel artwork. The build pulls covers and data from the official Marvel API, with attribution.</div>
+</section>
+
+<!-- ============ MAP VIEW ============ -->
+<section id="map" hidden>
+  <div class="topbar">
+    <button class="back meta" onclick="backToDoor()">← Doors</button>
+    <div class="era">
+      <div class="disp era-title">Era 1 · The birth of Marvel</div>
+      <div class="meta">1961 – 1965</div>
+    </div>
+    <div class="progress">
+      <div class="meta" id="progText"></div>
+      <div class="bar"><i id="barFill"></i></div>
+    </div>
+  </div>
+
+  <div class="laneBanner" id="laneBanner" hidden>
+    <span class="chip" id="laneChip"></span>
+    <span class="disp lname" id="laneName"></span>
+    <span class="meta lsub">Lane lit — same road, same progress</span>
+    <button class="meta toggle" id="focusBtn" onclick="toggleFocus()"></button>
+  </div>
+
+  <div class="legend meta">
+    <span class="lg"><span class="sq e"></span>Essential</span>
+    <span class="lg"><span class="sq w"></span>Worth it</span>
+    <span class="lg"><span class="sq c"></span>Completionist</span>
+    <span class="lg"><span class="star"></span>Event</span>
+    <span class="lg"><span class="pindot"></span>You are here</span>
+  </div>
+  <div class="meta hint">Tap a cover to mark it read · the pin moves to your next unread stop · tier calls &amp; lane colors are placeholders</div>
+
+  <div class="trail" id="trail">
+    <svg id="roadSvg" aria-hidden="true"></svg>
+  </div>
+
+  <div class="meta footnote">Sample: 21 checkpoints of roughly 350 Era 1 issues · full data arrives in the build</div>
+</section>
+
+<div class="fbbar">
+  <span class="disp">Feedback desk</span>
+  <span class="meta">Wrong date? Bad tier call? Broken link? Tell the desk.</span>
+  <button class="meta" onclick="openFb('')">Report something →</button>
+</div>
+
+<div class="fbwrap" id="fbwrap" hidden>
+  <div class="fbcard" role="dialog" aria-modal="true" aria-labelledby="fbtitle">
+    <h2 class="disp" id="fbtitle">Report to the desk</h2>
+    <div class="meta">Human-checked before anything changes</div>
+    <div id="fbform">
+      <label class="meta" for="fbissue">Issue (if any)</label>
+      <input type="text" id="fbissue" placeholder="e.g. Fantastic Four #1">
+      <label class="meta" for="fbtype">What kind of problem?</label>
+      <select id="fbtype">
+        <option>Wrong data (date, title, order)</option>
+        <option>Tier call I disagree with</option>
+        <option>Broken link or image</option>
+        <option>Something else</option>
+      </select>
+      <label class="meta" for="fbmsg">What did you spot?</label>
+      <textarea id="fbmsg" placeholder="Keep it short — the desk reads everything."></textarea>
+      <div class="fbrow">
+        <button class="send meta" onclick="fbSend()">Send to the desk</button>
+        <button class="cancel meta" onclick="closeFb()">Cancel</button>
+      </div>
+      <div class="meta fbnote">Build wiring: honeypot + time-trap, per-IP rate limit, length caps, moderation queue. Nothing posts publicly.</div>
+    </div>
+    <div class="fbok meta" id="fbok" hidden>Queued for review — thanks. (Wireframe stub: the build stores this in the moderation queue.)</div>
+  </div>
+</div>
+
+</div>
+<script>
+const HEROES=[
+ {id:'spiderman', name:'Spider-Man',       color:'#c92f1e', door:'Amazing Fantasy #15',    date:'Aug 1962'},
+ {id:'ff',        name:'Fantastic Four',   color:'#1e5aa8', door:'Fantastic Four #1',      date:'Nov 1961', team:true},
+ {id:'ironman',   name:'Iron Man',         color:'#b45309', door:'Tales of Suspense #39',  date:'Mar 1963'},
+ {id:'thor',      name:'Thor',             color:'#c98a06', door:'Journey into Mystery #83',date:'Aug 1962'},
+ {id:'hulk',      name:'Hulk',             color:'#2e7d46', door:'Incredible Hulk #1',     date:'May 1962'},
+ {id:'cap',       name:'Captain America',  color:'#4a90d9', door:'Avengers #4',            date:'Mar 1964', note:'returns from the 40s'},
+ {id:'avengers',  name:'Avengers',         color:'#a31621', door:'Avengers #1',            date:'Sep 1963', team:true},
+ {id:'blackwidow',name:'Black Widow',      color:'#7a1f3d', door:'Tales of Suspense #52',  date:'Apr 1964'},
+ {id:'hawkeye',   name:'Hawkeye',          color:'#6d28d9', door:'Tales of Suspense #57',  date:'Sep 1964'},
+ {id:'xmen',      name:'X-Men',            color:'#e05e00', door:'X-Men #1',               date:'Sep 1963', team:true},
+ {id:'daredevil', name:'Daredevil',        color:'#8a1111', door:'Daredevil #1',           date:'Apr 1964'},
+ {id:'drstrange', name:'Doctor Strange',   color:'#0f766e', door:'Strange Tales #110',     date:'Jul 1963'},
+ {id:'guardians', name:'Guardians of the Galaxy', color:'#6b7280', locked:true,
+   lock:'The road to them begins in 1973. (Groot is already hiding on the Prologue shelf — 1960.)'}
+];
+
+const NODES=[
+ {id:'ff1',  s:'FF', n:1,  full:'Fantastic Four #1',      date:'Nov 1961', tier:'e', lanes:['ff'],            col:'#1e5aa8', blurb:'The universe begins.'},
+ {id:'ff2',  s:'FF', n:2,  full:'Fantastic Four #2',      date:'Jan 1962', tier:'w', lanes:['ff'],            col:'#1e5aa8', blurb:'The Skrulls arrive.'},
+ {id:'ff3',  s:'FF', n:3,  full:'Fantastic Four #3',      date:'Mar 1962', tier:'c', lanes:['ff'],            col:'#1e5aa8', blurb:'First costumes, first HQ.'},
+ {id:'ff4',  s:'FF', n:4,  full:'Fantastic Four #4',      date:'May 1962', tier:'e', lanes:['ff'],            col:'#1e5aa8', blurb:'Namor returns — the first link back to the 40s.'},
+ {id:'hulk1',s:'HULK',n:1, full:'Incredible Hulk #1',     date:'May 1962', tier:'e', lanes:['hulk'],          col:'#2e7d46', blurb:'The gamma bomb goes off.'},
+ {id:'ff5',  s:'FF', n:5,  full:'Fantastic Four #5',      date:'Jul 1962', tier:'e', lanes:['ff'],            col:'#1e5aa8', blurb:'Doctor Doom debuts.'},
+ {id:'hulk2',s:'HULK',n:2, full:'Incredible Hulk #2',     date:'Jul 1962', tier:'c', lanes:['hulk'],          col:'#2e7d46', blurb:'The Hulk turns green.'},
+ {id:'af15', s:'AF', n:15, full:'Amazing Fantasy #15',    date:'Aug 1962', tier:'e', lanes:['spiderman'],     col:'#c92f1e', blurb:'With great power… Spider-Man debuts.'},
+ {id:'jim83',s:'JIM',n:83, full:'Journey into Mystery #83',date:'Aug 1962',tier:'e', lanes:['thor'],          col:'#c98a06', blurb:'The hammer is lifted.'},
+ {id:'tta35',s:'TTA',n:35, full:'Tales to Astonish #35',  date:'Sep 1962', tier:'w', lanes:[],                col:'#5aa7d6', blurb:'Ant-Man suits up.'},
+ {id:'asm1', s:'ASM',n:1,  full:'Amazing Spider-Man #1',  date:'Mar 1963', tier:'e', lanes:['spiderman','ff'],col:'#c92f1e', blurb:'Spidey meets the FF — the web connects.'},
+ {id:'tos39',s:'TOS',n:39, full:'Tales of Suspense #39',  date:'Mar 1963', tier:'e', lanes:['ironman'],       col:'#b45309', blurb:'Iron Man builds the armor.'},
+ {id:'st110',s:'ST', n:110,full:'Strange Tales #110',     date:'Jul 1963', tier:'w', lanes:['drstrange'],     col:'#0f766e', blurb:'Doctor Strange opens the door.'},
+ {id:'asm3', s:'ASM',n:3,  full:'Amazing Spider-Man #3',  date:'Jul 1963', tier:'w', lanes:['spiderman'],     col:'#c92f1e', blurb:'Doctor Octopus debuts.'},
+ {id:'xm1',  s:'XM', n:1,  full:'X-Men #1',               date:'Sep 1963', tier:'e', lanes:['xmen'],          col:'#e05e00', blurb:'The first class enrolls.'},
+ {id:'av1',  s:'AV', n:1,  full:'Avengers #1',            date:'Sep 1963', tier:'e', event:true, lanes:['ironman','thor','hulk','avengers'], col:'#a31621', blurb:'The lanes converge.'},
+ {id:'av2',  s:'AV', n:2,  full:'Avengers #2',            date:'Nov 1963', tier:'w', lanes:['avengers','hulk'], col:'#a31621', blurb:'The Hulk quits the team.'},
+ {id:'av4',  s:'AV', n:4,  full:'Avengers #4',            date:'Mar 1964', tier:'e', lanes:['cap','avengers'], col:'#a31621', blurb:'Captain America thaws out.'},
+ {id:'dd1',  s:'DD', n:1,  full:'Daredevil #1',           date:'Apr 1964', tier:'w', lanes:['daredevil'],     col:'#8a1111', blurb:'The devil of Hell\'s Kitchen.'},
+ {id:'tos52',s:'TOS',n:52, full:'Tales of Suspense #52',  date:'Apr 1964', tier:'w', lanes:['ironman','blackwidow'], col:'#b45309', blurb:'Black Widow debuts.'},
+ {id:'tos57',s:'TOS',n:57, full:'Tales of Suspense #57',  date:'Sep 1964', tier:'w', lanes:['ironman','hawkeye'],    col:'#b45309', blurb:'Hawkeye debuts.'}
+];
+
+const state={ lane:null, focus:true, read:new Set(['ff1','ff2','ff3','ff4']) };
+const $=id=>document.getElementById(id);
+const hero=id=>HEROES.find(h=>h.id===id);
+const inLane=nd=>!state.lane||nd.lanes.includes(state.lane);
+
+/* ---------- front door ---------- */
+function renderDoor(){
+  $('heroGrid').innerHTML=HEROES.map(h=>{
+    const series=h.door?h.door.replace(/ #\d+$/,''):'';
+    const dnum=h.door?(h.door.match(/#(\d+)$/)||[])[1]:'?';
+    const cover=`
+      <div class="hcover" style="--hc:${h.color}">
+        <div class="corner"><b>${h.locked?'?':dnum}</b><span>10¢</span></div>
+        <div class="slogo disp">${h.locked?'Classified':series}</div>
+        <div class="seal">a-ok</div>
+        ${h.locked
+          ? `<div class="locknote">${h.lock}</div>`
+          : `<div class="ph">Placeholder — real cover via API</div>
+             <div class="burst disp">${h.note?'The return!':'1st app!'}</div>`}
+      </div>
+      <div class="nameplate disp"><span>${h.name}</span>${h.team?'<span class="meta teamtag">Team</span>':''}<span class="chip" style="--hc:${h.color}"></span></div>
+      <div class="meta hmeta">${h.locked?'Door not yet on the map':`Door: ${h.door} · ${h.date}${h.note?' · '+h.note:''}`}</div>`;
+    return h.locked
+      ? `<div class="hcard locked" aria-disabled="true">${cover}</div>`
+      : `<button class="hcard" onclick="openMap('${h.id}')" aria-label="Open ${h.name}'s lane">${cover}</button>`;
+  }).join('');
+}
+
+/* ---------- map ---------- */
+function openMap(laneId){
+  state.lane=laneId; state.focus=true;
+  $('door').hidden=true; $('map').hidden=false;
+  window.scrollTo(0,0);
+  renderTrail();
+}
+function backToDoor(){ $('map').hidden=true; $('door').hidden=false; window.scrollTo(0,0); }
+function toggleFocus(){ state.focus=!state.focus; renderTrail(); }
+function toggleRead(id){ state.read.has(id)?state.read.delete(id):state.read.add(id); renderTrail(); }
+
+function currentId(){
+  const seq=(state.lane&&state.focus)?NODES.filter(inLane):NODES;
+  const nxt=seq.find(nd=>!state.read.has(nd.id));
+  return nxt?nxt.id:null;
+}
+
+function renderTrail(){
+  const h=state.lane?hero(state.lane):null;
+
+  $('laneBanner').hidden=!h;
+  if(h){
+    $('laneChip').style.setProperty('--hc',h.color);
+    $('laneName').textContent=h.name+"'s lane";
+    $('focusBtn').textContent=state.focus?'Show full road':'Focus lane only';
+  }
+
+  const cur=currentId();
+  const trail=$('trail');
+  trail.querySelectorAll('.node').forEach(n=>n.remove());
+
+  NODES.forEach((nd,i)=>{
+    const lit=inLane(nd);
+    const el=document.createElement('div');
+    el.className=[
+      'node','t-'+nd.tier,'p'+(i%4),
+      nd.event?'event':'',
+      state.read.has(nd.id)?'read':'',
+      (h&&lit)?'lanemark':'',
+      (h&&!lit&&state.focus)?'dimmed':''
+    ].join(' ');
+    if(h) el.style.setProperty('--lane',h.color);
+    el.innerHTML=`
+      ${nd.event?'<div class="eburst"></div>':''}
+      <div class="ncover" style="--nc:${nd.col}" role="button" tabindex="0"
+           aria-pressed="${state.read.has(nd.id)}" aria-label="${nd.full}, mark read">
+        <div class="corner"><b>${nd.n}</b><span>10¢</span></div>
+        <div class="slogo disp">${nd.full.replace(/ #\d+$/,'')}</div>
+        <div class="seal">a-ok</div>
+        <div class="abbr disp">${nd.s}</div>
+        <div class="datestrip">${nd.date}</div>
+        ${state.read.has(nd.id)?'<div class="stamp disp">Read</div>':''}
+        ${nd.id===cur?'<div class="pin disp">You are here</div>':''}
+      </div>
+      <div class="meta nmeta">${nd.full} · ${nd.date}</div>
+      <div class="nblurb">${nd.blurb}</div>
+      ${nd.event?'<div class="eflag meta">Event · lanes converge</div>':''}
+      <div class="rlinks meta"><span>Unlimited</span><span>Library</span><span>Buy</span></div>
+      <button class="flagbtn">⚑ Report an error</button>`;
+    const cov=el.querySelector('.ncover');
+    cov.addEventListener('click',()=>toggleRead(nd.id));
+    cov.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleRead(nd.id);}});
+    el.querySelector('.flagbtn').addEventListener('click',()=>openFb(nd.full));
+    trail.appendChild(el);
+  });
+
+  updateProgress();
+  requestAnimationFrame(drawRoad);
+}
+
+function updateProgress(){
+  const total=NODES.length, done=NODES.filter(nd=>state.read.has(nd.id)).length;
+  let txt=`Road ${done}/${total}`;
+  if(state.lane){
+    const ln=NODES.filter(inLane);
+    const ldone=ln.filter(nd=>state.read.has(nd.id)).length;
+    txt+=` · ${hero(state.lane).name} ${ldone}/${ln.length}`;
+  }
+  $('progText').textContent=txt;
+  $('barFill').style.width=(done/total*100)+'%';
+}
+
+function drawRoad(){
+  const svg=$('roadSvg'), trail=$('trail');
+  const box=trail.getBoundingClientRect();
+  svg.setAttribute('viewBox',`0 0 ${box.width} ${box.height}`);
+  const pathNodes=(state.lane&&state.focus)
+    ? [...trail.querySelectorAll('.node')].filter(el=>!el.classList.contains('dimmed'))
+    : [...trail.querySelectorAll('.node')];
+  const pts=pathNodes.map(el=>{
+    const c=el.querySelector('.ncover').getBoundingClientRect();
+    return {x:c.left-box.left+c.width/2, y:c.top-box.top+c.height/2};
+  });
+  if(pts.length<2){ svg.innerHTML=''; return; }
+  let d=`M ${pts[0].x} ${pts[0].y}`;
+  for(let i=1;i<pts.length;i++){
+    const midY=(pts[i-1].y+pts[i].y)/2;
+    d+=` C ${pts[i-1].x} ${midY}, ${pts[i].x} ${midY}, ${pts[i].x} ${pts[i].y}`;
+  }
+  const stroke=state.lane?hero(state.lane).color:'#211a14';
+  svg.innerHTML=`<path d="${d}" fill="none" stroke="${stroke}" stroke-width="3.5"
+    stroke-dasharray="11 9" stroke-linecap="round" opacity="0.8"/>`;
+}
+
+/* ---------- feedback desk (stub) ---------- */
+function openFb(issue){
+  $('fbissue').value=issue||'';
+  $('fbmsg').value='';
+  $('fbform').hidden=false; $('fbok').hidden=true;
+  $('fbwrap').hidden=false;
+}
+function closeFb(){ $('fbwrap').hidden=true; }
+function fbSend(){ $('fbform').hidden=true; $('fbok').hidden=false; setTimeout(closeFb,1600); }
+$('fbwrap').addEventListener('click',e=>{ if(e.target.id==='fbwrap') closeFb(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('fbwrap').hidden) closeFb(); });
+
+window.addEventListener('resize',()=>{ if(!$('map').hidden) drawRoad(); });
+renderDoor();
+</script>
+</body>
+</html>

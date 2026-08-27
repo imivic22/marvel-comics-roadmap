@@ -1,0 +1,7 @@
+node_modules
+.env
+*.log
+
+# Local-disk upload fallback (real uploads go to R2) — keep the dir, not the files
+uploads/**
+!uploads/.gitkeep
