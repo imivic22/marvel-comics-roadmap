@@ -194,6 +194,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .progress { margin-left: auto; min-width: 190px; flex: 0 1 260px; }
 .bar { height: 12px; border: 2px solid var(--ink); background: var(--paper-deep); position: relative; margin-top: 4px; }
 .bar i { position: absolute; top: 0; bottom: 0; left: 0; background: var(--green); transition: width 0.25s; }
+.backupbtn { background: var(--paper); border: 2px solid var(--ink); padding: 7px 10px; cursor: pointer; }
+.backupbtn:hover { background: var(--yellow); }
 
 /* ---- lane banner ---- */
 .laneBanner {

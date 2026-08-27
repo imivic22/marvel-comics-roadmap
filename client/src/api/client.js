@@ -30,10 +30,16 @@ client.interceptors.response.use(
   }
 );
 
+// Time-trap token, fetched when the feedback modal opens. The server ignores
+// submissions younger than 3s after issuance (bot behavior).
+export function getFeedbackToken() {
+  return client.get('/feedback/token').then((r) => r.data.data.t);
+}
+
 // The app's only write: report an issue to the feedback desk.
-// `website` is the honeypot — real users never fill it.
-export function postFeedback({ issue_ref, category, message, website }) {
-  return client.post('/feedback', { issue_ref, category, message, website });
+// `website` is the honeypot — real users never fill it. `t` is the time-trap token.
+export function postFeedback({ issue_ref, category, message, website, t }) {
+  return client.post('/feedback', { issue_ref, category, message, website, t });
 }
 
 export default client;

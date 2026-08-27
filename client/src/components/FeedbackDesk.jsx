@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { postFeedback } from '../api/client.js';
+import { postFeedback, getFeedbackToken } from '../api/client.js';
 
 // Maps the friendly dropdown labels to the server's category enum.
 const CATEGORIES = [
@@ -23,6 +23,14 @@ export default function FeedbackDesk({ prefillRef = '', onConsumedPrefill }) {
   const [error, setError] = useState('');
   const firstField = useRef(null);
   const openBtn = useRef(null);
+  // Time-trap token: fetched at modal open, so by the time a human has typed a
+  // message it is comfortably past the server's 3-second minimum age.
+  const token = useRef(null);
+  useEffect(() => {
+    if (open && !token.current) {
+      getFeedbackToken().then((t) => { token.current = t; }).catch(() => {});
+    }
+  }, [open]);
 
   // A prefill arriving from a flag button opens the modal.
   useEffect(() => {
@@ -57,7 +65,12 @@ export default function FeedbackDesk({ prefillRef = '', onConsumedPrefill }) {
       return;
     }
     try {
-      await postFeedback({ issue_ref: issueRef.trim(), category, message: message.trim(), website });
+      if (!token.current) {
+        // Token fetch failed at open (flaky network) — grab one now; typing
+        // time already covered the trap for real users in almost all cases.
+        token.current = await getFeedbackToken().catch(() => null);
+      }
+      await postFeedback({ issue_ref: issueRef.trim(), category, message: message.trim(), website, t: token.current });
       setSent(true);
       setTimeout(close, 1800);
     } catch {

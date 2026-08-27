@@ -3,6 +3,7 @@ import { Link, useParams, Navigate } from 'react-router-dom';
 import useEra from '../hooks/useEra.js';
 import useProgress from '../hooks/useProgress.js';
 import RoadNode from '../components/RoadNode.jsx';
+import ProgressBackup from '../components/ProgressBackup.jsx';
 
 // The road. One dataset, two views: the full publication-order road, and the
 // same road with one hero's lane lit (laneId in the URL). Chapters = years.
@@ -10,7 +11,7 @@ import RoadNode from '../components/RoadNode.jsx';
 export default function Road() {
   const { laneId } = useParams();
   const { era, error, loading } = useEra();
-  const { read, toggle } = useProgress();
+  const { read, toggle, importRefs } = useProgress();
   const trailRef = useRef(null);
   const svgRef = useRef(null);
   const [focused, setFocused] = useState(true);
@@ -147,6 +148,7 @@ export default function Road() {
           <div className="meta">{progText}</div>
           <div className="bar"><i style={{ width: `${(done / total) * 100}%` }} /></div>
         </div>
+        <ProgressBackup read={read} importRefs={importRefs} total={total} />
       </div>
 
       {lane && (

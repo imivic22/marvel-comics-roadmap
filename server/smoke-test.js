@@ -20,16 +20,25 @@ const post = (p, body) => fetch(BASE + p, {
   check('health ok', r.status === 200 && r.body?.data?.status === 'ok');
 
   console.log('FEEDBACK DESK:');
-  r = await j(await post('/feedback', { category: 'data', message: 'Smoke test: FF#1 date check', issue_ref: 'Fantastic Four #1' }));
+  r = await j(await fetch(BASE + '/feedback/token'));
+  const token = r.body?.data?.t;
+  check('time-trap token issued', r.status === 200 && typeof token === 'string' && token.includes('.'));
+
+  console.log('  (waiting 3.2s to pass the time-trap...)');
+  await new Promise((res) => setTimeout(res, 3200));
+  r = await j(await post('/feedback', { category: 'data', message: 'Smoke test: FF#1 date check', issue_ref: 'Fantastic Four #1', t: token }));
   check('valid feedback accepted (flat success)', r.status === 200 && r.body?.data?.received === true);
 
-  r = await j(await post('/feedback', { category: 'data', message: 'bot', website: 'http://spam' }));
+  r = await j(await post('/feedback', { category: 'data', message: 'no token bot' }));
+  check('missing token still flat success (silent drop)', r.status === 200 && r.body?.data?.received === true);
+
+  r = await j(await post('/feedback', { category: 'data', message: 'bot', website: 'http://spam', t: token }));
   check('honeypot returns same flat success', r.status === 200 && r.body?.data?.received === true);
 
-  r = await j(await post('/feedback', { category: 'nonsense', message: 'x' }));
+  r = await j(await post('/feedback', { category: 'nonsense', message: 'x', t: token }));
   check('bad category still flat success (silent drop)', r.status === 200 && r.body?.data?.received === true);
 
-  r = await j(await post('/feedback', { category: 'data', message: 'y'.repeat(2000) }));
+  r = await j(await post('/feedback', { category: 'data', message: 'y'.repeat(2000), t: token }));
   check('overlong message still flat success (silent drop)', r.status === 200 && r.body?.data?.received === true);
 
   console.log('NOT-FOUND:');
