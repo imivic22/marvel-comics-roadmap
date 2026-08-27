@@ -1,0 +1,28 @@
+{
+  "_comment": "Curation overlay — Kaimi-authored, ALWAYS wins over harvested data. Keys are '<seriesKey>#<number>' from scripts/scope.era1.js. Fields: tier (essential|worth_it|completionist), event (bool), blurb, trade_title, marvel_url, cover_url, in_scope:false to drop, lanes_add/lanes_remove. Seeded from the wireframe's sample checkpoints, Aug 27 2026.",
+
+  "ff#1":       { "tier": "essential", "blurb": "The universe begins." },
+  "ff#2":       { "tier": "worth_it", "blurb": "The Skrulls arrive." },
+  "ff#3":       { "tier": "completionist", "blurb": "First costumes, first HQ." },
+  "ff#4":       { "tier": "essential", "blurb": "Namor returns - the first link back to the 40s." },
+  "ff#5":       { "tier": "essential", "blurb": "Doctor Doom debuts." },
+  "hulk#1":     { "tier": "essential", "blurb": "The gamma bomb goes off." },
+  "hulk#2":     { "tier": "completionist", "blurb": "The Hulk turns green." },
+  "af#15":      { "tier": "essential", "blurb": "With great power - Spider-Man debuts." },
+  "jim#83":     { "tier": "essential", "blurb": "The hammer is lifted." },
+  "tta#35":     { "tier": "worth_it", "blurb": "Ant-Man suits up." },
+  "asm#1":      { "tier": "essential", "blurb": "Spidey meets the FF - the web connects." },
+  "tos#39":     { "tier": "essential", "blurb": "Iron Man builds the armor." },
+  "st#110":     { "tier": "worth_it", "blurb": "Doctor Strange opens the door." },
+  "asm#3":      { "tier": "worth_it", "blurb": "Doctor Octopus debuts." },
+  "xmen#1":     { "tier": "essential", "blurb": "The first class enrolls." },
+  "avengers#1": { "tier": "essential", "event": true, "blurb": "The lanes converge." },
+  "avengers#2": { "tier": "worth_it", "blurb": "The Hulk quits the team." },
+  "avengers#4": { "tier": "essential", "blurb": "Captain America thaws out." },
+  "dd#1":       { "tier": "worth_it", "blurb": "The devil of Hell's Kitchen." },
+  "ff#25":      { "lanes_add": ["avengers"] },
+  "ff#26":      { "lanes_add": ["avengers"] },
+  "tos#52":     { "tier": "worth_it", "blurb": "Black Widow debuts." },
+  "tos#57":     { "tier": "worth_it", "blurb": "Hawkeye debuts." },
+  "ffann#3":    { "tier": "essential", "event": true, "blurb": "The wedding of Reed and Sue - the whole universe shows up." }
+}

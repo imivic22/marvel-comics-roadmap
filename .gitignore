@@ -13,3 +13,6 @@ dist
 # Logs / OS
 *.log
 .DS_Store
+
+# GCD dumps — huge local data, never committed
+data/raw/

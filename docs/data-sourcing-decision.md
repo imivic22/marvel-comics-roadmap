@@ -10,7 +10,7 @@ The build handoff assumed the **official Marvel Developer API** would supply cov
 
 | Need | Source |
 |---|---|
-| Publication order + dates | **Grand Comics Database (GCD)** bulk MySQL dump — editor-vetted, includes true `on_sale_date` (Silver Age cover dates run ~2 months ahead of ship; ordering uses on-sale, cover date is a display label) |
+| Publication order + dates | **Grand Comics Database (GCD)** bulk dump — editor-vetted, includes true `on_sale_date` (Silver Age cover dates run ~2 months ahead of ship; ordering uses on-sale, cover date is a display label). **Format: the SQLite dump** (offered alongside MySQL as of Aug 2026, same freshness) — a single local file the harvest script reads directly, no MySQL server needed |
 | Character lanes | GCD per-story character lists, enriched from Marvel Fandom (CC BY-SA), human-spot-checked — never shipped as authoritative without review |
 | Where-to-read links | Hand-mapped official Marvel.com / Marvel Unlimited links; Library/Buy = search links by `trade_title` |
 | Cover images (v1) | **Stylized paste-up covers on the road** (no third-party scans — GCD/Comic Vine/Fandom scans are fair-use-hosted and explicitly not licensed for reuse). **Real covers on the 13 hero doors only**, as official marvel.com image URLs hand-collected by Kaimi and **hotlinked** (art stays on Marvel's CDN, never rehosted). Full real covers = phase 2, pending a proven URL-collection method. |
@@ -18,7 +18,7 @@ The build handoff assumed the **official Marvel Developer API** would supply cov
 
 ## Licensing obligations accepted
 
-- **GCD data is CC BY-SA**: credit GCD, link back per issue, and our published dataset (`era1.json`) carries the same license. Fine for a non-commercial fan site. (Confirm the exact CC variant on comics.org when registering — Cloudflare blocked live verification.)
+- **GCD data license CONFIRMED (Aug 27 2026, from the live download page):** Creative Commons 3.0 Unported, upgraded by GCD board resolution to **CC BY-SA 4.0**. Public use requires "specific credits and links back to our web site" — satisfied by our footer credit + per-issue comics.org link-backs. Our published dataset (`era1.json`) carries CC BY-SA. Kaimi selected "Public / Non-Commercial use" at download.
 - **No third-party cover scans, ever** — not GCD's, not Comic Vine's, not Fandom's. Their scans are their own fair-use posture, not a license to us.
 - Real-cover hotlinking of official Marvel URLs rests on **our own non-commercial fair-use judgment** (unofficial, clearly labeled, no money anywhere). This was a human decision by Kaimi, not an automated one.
 
