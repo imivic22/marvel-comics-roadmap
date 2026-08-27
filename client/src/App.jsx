@@ -1,12 +1,20 @@
-// Stage 1 placeholder — the real app (front door + road) lands in Stage 3,
-// built to the wireframe in design/road-to-616-wireframe.html.
+import { Routes, Route, Navigate } from 'react-router-dom';
+import FrontDoor from './pages/FrontDoor.jsx';
+import Road from './pages/Road.jsx';
+import FeedbackDesk from './components/FeedbackDesk.jsx';
+import Footer from './components/Footer.jsx';
+
 export default function App() {
   return (
-    <main style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', textAlign: 'center', padding: 24 }}>
-      <div>
-        <h1 style={{ margin: 0 }}>Road to 616</h1>
-        <p style={{ opacity: 0.7 }}>Scaffold stage — the road is under construction.</p>
-      </div>
-    </main>
+    <div className="wrap">
+      <Routes>
+        <Route path="/" element={<FrontDoor />} />
+        <Route path="/road" element={<Road />} />
+        <Route path="/road/:laneId" element={<Road />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+      <FeedbackDesk />
+      <Footer />
+    </div>
   );
 }
