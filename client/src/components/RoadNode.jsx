@@ -10,23 +10,43 @@ const ABBR = {
 };
 const TIER_CLASS = { essential: 't-e', worth_it: 't-w', completionist: 't-c' };
 
-// Where-to-read: official Marvel link always (curated URL or an honest search
-// fallback); Library/Buy only when a trade_title exists to search by — a bad
-// prefilled search is worse than no chip. All legal sources, no affiliate tags.
+// Where-to-read, all legal sources, no affiliate tags. The Marvel chip renders
+// ONLY with a curated deep link (marvel_url) — the old search fallback dumped
+// readers on Marvel's homepage, which is worse than no chip. GCD renders
+// always: the per-issue link-back is our CC BY-SA obligation, and it is the
+// issue's real detail page. Library/Buy need a trade_title to search by.
 function ReadLinks({ issue }) {
-  const marvel = issue.marvel_url || `https://www.marvel.com/search?query=${encodeURIComponent(issue.display)}`;
   const trade = issue.trade_title;
   return (
     <div className="rlinks meta">
-      <a href={marvel} target="_blank" rel="noopener noreferrer" title="Read on Marvel Unlimited (subscription required)">Unlimited</a>
+      {issue.marvel_url && (
+        <a href={issue.marvel_url} target="_blank" rel="noopener noreferrer" title="Read on Marvel Unlimited (subscription required)">Unlimited</a>
+      )}
       {trade && (
         <a href={`https://www.hoopladigital.com/search?q=${encodeURIComponent(trade)}`} target="_blank" rel="noopener noreferrer" title="Free with a library card">Library</a>
       )}
       {trade && (
         <a href={`https://bookshop.org/search?keywords=${encodeURIComponent(trade)}`} target="_blank" rel="noopener noreferrer" title={`Buy the collection: ${trade}`}>Buy</a>
       )}
+      <a href={issue.gcd_url} target="_blank" rel="noopener noreferrer" title="Issue details at the Grand Comics Database">GCD</a>
     </div>
   );
+}
+
+// Paste-up board ephemera — production leftovers scattered in the blank space
+// beside some nodes. Deterministic per issue (same board every visit), CSS
+// only, no Marvel material: registration marks, tape, halftone patches, and
+// the production desk's stamps.
+const STAMPS = ['PASTE-UP · ERA 1', 'PROCESS: 4-COLOR', 'APPROVED · THE DESK', 'ON SALE 10¢', 'FILE COPY'];
+function Ephemera({ hash }) {
+  if (hash % 3 !== 0) return null; // roughly every third node gets one
+  const kind = ['dots', 'reg', 'tape', 'stamp'][hash % 4];
+  const side = hash % 2 === 0 ? 'eph-l' : 'eph-r';
+  const dy = 8 + (hash % 5) * 14;
+  if (kind === 'stamp') {
+    return <div className={`eph eph-stamp ${side}`} style={{ top: dy }} aria-hidden="true">{STAMPS[hash % STAMPS.length]}</div>;
+  }
+  return <div className={`eph eph-${kind} ${side}`} style={{ top: dy }} aria-hidden="true" />;
 }
 
 // One issue on the road.
@@ -41,9 +61,15 @@ function RoadNode({ issue, slot, nodeColor, activeLaneColor, inActiveLane, focus
   const laneActive = activeLaneColor !== null;
   const dimmed = laneActive && focused && !inActiveLane;
   const lanemark = laneActive && inActiveLane;
+  // Paste-up jitter: covers sit a touch crooked, like they were glued down by
+  // hand. Deterministic per issue; events stand straight (they earned it).
+  let hash = 5381;
+  for (let i = 0; i < issue.ref.length; i++) hash = ((hash << 5) + hash + issue.ref.charCodeAt(i)) | 0;
+  hash = Math.abs(hash);
+  const rot = issue.event ? 0 : ((hash % 9) - 4) * 0.6; // -2.4deg .. +2.4deg
 
   const cls = [
-    'node', TIER_CLASS[issue.tier] || 't-c', `p${slot % 4}`,
+    'node', TIER_CLASS[issue.tier] || 't-c', `p${slot % 6}`,
     issue.event ? 'event' : '',
     dimmed ? 'dimmed' : '',
     lanemark ? 'lanemark' : '',
@@ -57,11 +83,17 @@ function RoadNode({ issue, slot, nodeColor, activeLaneColor, inActiveLane, focus
   };
 
   return (
-    <div className={cls} style={lanemark ? { '--lane': activeLaneColor } : undefined}>
+    <div
+      className={cls}
+      data-tier={issue.tier}
+      data-event={issue.event ? '1' : '0'}
+      style={lanemark ? { '--lane': activeLaneColor } : undefined}
+    >
       {issue.event && <div className="eburst" aria-hidden="true" />}
+      <Ephemera hash={hash} />
       <div
         className="ncover"
-        style={{ '--nc': nodeColor }}
+        style={{ '--nc': nodeColor, transform: rot ? `rotate(${rot}deg)` : undefined }}
         role="button"
         tabIndex={0}
         aria-pressed={isRead}

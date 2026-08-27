@@ -5,6 +5,28 @@ import useProgress from '../hooks/useProgress.js';
 import RoadNode from '../components/RoadNode.jsx';
 import ProgressBackup from '../components/ProgressBackup.jsx';
 
+// Deterministic hash — the same issue always lands in the same spot on the
+// board (stable across visits), but the sequence reads hand-placed, not woven.
+export function refHash(s) {
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+  return Math.abs(h);
+}
+
+// Pick a lateral slot (p0..p5) per node from its hash, never repeating the
+// previous slot — an irregular wander instead of the old 4-step weave.
+function computeSlots(issues) {
+  const slots = [];
+  let prev = -1;
+  for (const i of issues) {
+    let s = refHash(i.ref) % 6;
+    if (s === prev) s = (s + 1 + (refHash(i.ref) % 3)) % 6;
+    slots.push(s);
+    prev = s;
+  }
+  return slots;
+}
+
 // The road. One dataset, two views: the full publication-order road, and the
 // same road with one hero's lane lit (laneId in the URL). Chapters = years.
 // Behavior per the wireframe + handoff §7.
@@ -52,6 +74,7 @@ export default function Road() {
     () => (era && year ? era.issues.filter((i) => i.year === year) : []),
     [era, year]
   );
+  const slots = useMemo(() => computeSlots(visible), [visible]);
 
   // ── The winding dashed road: an SVG path through visible cover centers ────
   const drawRoad = useCallback(() => {
@@ -66,30 +89,63 @@ export default function Road() {
     );
     const pts = nodes.map((el) => {
       const c = el.querySelector('.ncover').getBoundingClientRect();
-      return { x: c.left - box.left + c.width / 2, y: c.top - box.top + c.height / 2 };
+      return {
+        x: c.left - box.left + c.width / 2,
+        y: c.top - box.top + c.height / 2,
+        tier: el.dataset.tier,
+        event: el.dataset.event === '1',
+      };
     });
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     if (pts.length < 2) return;
-    let d = `M ${pts[0].x} ${pts[0].y}`;
+    // One segment per hop, styled by what you're WALKING TOWARD: the road
+    // thickens and its dashes tighten as a bigger stop approaches, and goes
+    // thin and sparse through completionist stretches — you can feel
+    // something big coming before you see it.
+    const SEG = {
+      event: { w: 6, dash: '16 6' },
+      essential: { w: 5, dash: '14 7' },
+      worth_it: { w: 3.5, dash: '11 9' },
+      completionist: { w: 2.5, dash: '6 12' },
+    };
+    const stroke = lane ? lane.color : '#211a14';
     for (let i = 1; i < pts.length; i++) {
       const midY = (pts[i - 1].y + pts[i].y) / 2;
-      d += ` C ${pts[i - 1].x} ${midY}, ${pts[i].x} ${midY}, ${pts[i].x} ${pts[i].y}`;
+      const d = `M ${pts[i - 1].x} ${pts[i - 1].y} C ${pts[i - 1].x} ${midY}, ${pts[i].x} ${midY}, ${pts[i].x} ${pts[i].y}`;
+      const s = pts[i].event ? SEG.event : SEG[pts[i].tier] || SEG.worth_it;
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', d);
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke', stroke);
+      path.setAttribute('stroke-width', String(s.w));
+      path.setAttribute('stroke-dasharray', s.dash);
+      path.setAttribute('stroke-linecap', 'round');
+      path.setAttribute('opacity', '0.8');
+      svg.appendChild(path);
     }
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path.setAttribute('d', d);
-    path.setAttribute('fill', 'none');
-    path.setAttribute('stroke', lane ? lane.color : '#211a14');
-    path.setAttribute('stroke-width', '3.5');
-    path.setAttribute('stroke-dasharray', '11 9');
-    path.setAttribute('stroke-linecap', 'round');
-    path.setAttribute('opacity', '0.8');
-    svg.appendChild(path);
   }, [lane, focused]);
 
   useEffect(() => {
     const raf = requestAnimationFrame(drawRoad);
     return () => cancelAnimationFrame(raf);
   }, [drawRoad, visible, read]);
+  // The trail's height changes whenever its layout settles (chapter switch,
+  // font load, images) — often AFTER the rAF above has already drawn on
+  // partial geometry. Observing the trail itself heals every such race.
+  useEffect(() => {
+    const trail = trailRef.current;
+    if (!trail || typeof ResizeObserver === 'undefined') return;
+    let t = null;
+    const ro = new ResizeObserver(() => {
+      clearTimeout(t);
+      t = setTimeout(drawRoad, 80);
+    });
+    ro.observe(trail);
+    return () => {
+      clearTimeout(t);
+      ro.disconnect();
+    };
+  }, [drawRoad]);
   useEffect(() => {
     let t = null;
     const onResize = () => {
@@ -162,14 +218,17 @@ export default function Road() {
         </div>
       )}
 
-      <div className="legend meta">
-        <span className="lg"><span className="sq e" />Essential</span>
-        <span className="lg"><span className="sq w" />Worth it</span>
-        <span className="lg"><span className="sq c" />Completionist</span>
-        <span className="lg"><span className="star" />Event</span>
-        <span className="lg"><span className="pindot" />You are here</span>
+      <div className="keycard">
+        <div className="meta keytitle">How to read the road</div>
+        <div className="keyrow">
+          <span className="lg"><span className="sqc e" /><span><b>Essential</b><em>the must-reads</em></span></span>
+          <span className="lg"><span className="sqc w" /><span><b>Worth it</b><em>great stops</em></span></span>
+          <span className="lg"><span className="sqc c" /><span><b>Completionist</b><em>every mile</em></span></span>
+          <span className="lg"><span className="star" /><span><b>Event</b><em>lanes converge</em></span></span>
+          <span className="lg"><span className="pindot" /><span><b>You are here</b><em>next unread</em></span></span>
+        </div>
+        <div className="meta keyline">Bigger cover, bolder road = bigger stop &middot; tap a cover to stamp it read &middot; the pin moves to your next unread</div>
       </div>
-      <div className="meta hint">Tap a cover to mark it read &middot; the pin moves to your next unread stop</div>
 
       <div className="chapters" role="tablist" aria-label="Chapters by year">
         {era.chapters.map((y) => {
@@ -202,7 +261,7 @@ export default function Road() {
           <RoadNode
             key={issue.ref}
             issue={issue}
-            slot={idx}
+            slot={slots[idx]}
             nodeColor={issue.lanes.length ? laneColors[issue.lanes[0]] : '#5b7c8a'}
             activeLaneColor={lane ? lane.color : null}
             inActiveLane={!lane || issue.lanes.includes(lane.id)}
