@@ -30,6 +30,10 @@ The build handoff assumed the **official Marvel Developer API** would supply cov
 4. Curate tiers/blurbs/positions (the curation overlay wins over harvested data).
 5. Fill `.env`; review the feedback table.
 
+## Open editorial flag — Captain America's lane start
+
+The cap lane currently begins at **Strange Tales #114** (Aug 1963), the impostor/teaser issue where the Acrobat fakes Cap's return — GCD faithfully indexes the real Steve Rogers in the final-panel teaser, and we keep it as the historical breadcrumb (with an explanatory blurb). Cap's *door* remains Avengers #4 (Jan 1964). **If Kaimi prefers the cleaner rule "no lane before its door," add a post-filter in `scripts/harvest-era1.js` dropping lane tags dated before the lane's door issue and re-harvest.** One-line change, reversible.
+
 ## Scope rule (locked)
 
 Start at Fantastic Four #1 (cover Nov 1961). Include the superhero line: FF, Incredible Hulk, Amazing Spider-Man (from Amazing Fantasy #15), X-Men, Avengers, Daredevil, **Sgt. Fury (included — Kaimi's call)**, plus anthology titles **from each hero's debut forward**: Journey into Mystery #83+ (Thor), Tales of Suspense #39+ (Iron Man; #58+ Cap stories), Tales to Astonish #27,#35+ (Ant-Man), Strange Tales #101+ (Torch; #110+ Dr. Strange). Exclude pre-hero monster/sci-fi issues of those anthologies, westerns, romance, humor. Chapters = calendar year (1961–1965).

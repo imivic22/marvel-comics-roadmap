@@ -22,6 +22,7 @@
   "dd#1":       { "tier": "worth_it", "blurb": "The devil of Hell's Kitchen." },
   "ff#25":      { "lanes_add": ["avengers"] },
   "ff#26":      { "lanes_add": ["avengers"] },
+  "st#114":     { "blurb": "Not the real Cap - the Acrobat fakes the return. But Marvel is asking the question, and the answer arrives in Avengers #4." },
   "tos#52":     { "tier": "worth_it", "blurb": "Black Widow debuts." },
   "tos#57":     { "tier": "worth_it", "blurb": "Hawkeye debuts." },
   "ffann#3":    { "tier": "essential", "event": true, "blurb": "The wedding of Reed and Sue - the whole universe shows up." }
