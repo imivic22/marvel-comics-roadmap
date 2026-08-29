@@ -5,7 +5,7 @@
   "yearStart": 1961,
   "yearEnd": 1965
  },
- "generated_at": "2026-08-29T16:42:37.135Z",
+ "generated_at": "2026-08-29T16:53:44.144Z",
  "source": {
   "name": "Grand Comics Database",
   "dump": "gcd-2026-08-22.db",
@@ -301,7 +301,7 @@
    "blurb": "The gamma bomb goes off.",
    "trade_title": null,
    "marvel_url": null,
-   "cover_url": null,
+   "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/a0/59933ea5b5c2e/detail.webp",
    "gcd_url": "https://www.comics.org/issue/16935/",
    "position": 6
   },
@@ -370,7 +370,7 @@
    "blurb": "With great power - Spider-Man debuts.",
    "trade_title": null,
    "marvel_url": null,
-   "cover_url": null,
+   "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/f/10/598363848588e/detail.webp",
    "gcd_url": "https://www.comics.org/issue/17099/",
    "position": 9
   },
@@ -393,7 +393,7 @@
    "blurb": "The hammer is lifted.",
    "trade_title": null,
    "marvel_url": null,
-   "cover_url": null,
+   "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/2/80/5a83133fa0008/detail.webp",
    "gcd_url": "https://www.comics.org/issue/17100/",
    "position": 10
   },
@@ -1060,7 +1060,7 @@
    "blurb": "Iron Man builds the armor.",
    "trade_title": null,
    "marvel_url": null,
-   "cover_url": null,
+   "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/b0/536d69b8ae3b4/detail.webp",
    "gcd_url": "https://www.comics.org/issue/17575/",
    "position": 40
   },
@@ -1575,7 +1575,7 @@
    "blurb": "Doctor Strange opens the door.",
    "trade_title": null,
    "marvel_url": null,
-   "cover_url": null,
+   "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/8/c0/4bc480360bd1f/detail.webp",
    "gcd_url": "https://www.comics.org/issue/17779/",
    "position": 63
   },
@@ -2013,7 +2013,7 @@
    "blurb": "The lanes converge.",
    "trade_title": null,
    "marvel_url": null,
-   "cover_url": null,
+   "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/d0/519b819d54e34/detail.webp",
    "gcd_url": "https://www.comics.org/issue/17888/",
    "position": 83
   },
@@ -2036,7 +2036,7 @@
    "blurb": "The first class enrolls.",
    "trade_title": null,
    "marvel_url": null,
-   "cover_url": null,
+   "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/c/f0/589ddfc222e9c/detail.webp",
    "gcd_url": "https://www.comics.org/issue/17896/",
    "position": 84
   },
@@ -3034,7 +3034,7 @@
    "blurb": "Captain America thaws out.",
    "trade_title": null,
    "marvel_url": null,
-   "cover_url": null,
+   "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/a/03/5851685f5b114/detail.webp",
    "gcd_url": "https://www.comics.org/issue/18287/",
    "position": 128
   },
@@ -3134,7 +3134,7 @@
    "blurb": "Black Widow debuts.",
    "trade_title": null,
    "marvel_url": null,
-   "cover_url": null,
+   "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/30/536d5bd4362ea/detail.webp",
    "gcd_url": "https://www.comics.org/issue/18343/",
    "position": 132
   },
@@ -3180,7 +3180,7 @@
    "blurb": "The devil of Hell's Kitchen.",
    "trade_title": null,
    "marvel_url": null,
-   "cover_url": null,
+   "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/7/10/51894efb25f92/detail.webp",
    "gcd_url": "https://www.comics.org/issue/18338/",
    "position": 134
   },
@@ -4050,7 +4050,7 @@
    "blurb": "Hawkeye debuts.",
    "trade_title": null,
    "marvel_url": null,
-   "cover_url": null,
+   "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/a/40/536d59cd9bd58/detail.webp",
    "gcd_url": "https://www.comics.org/issue/18622/",
    "position": 172
   },

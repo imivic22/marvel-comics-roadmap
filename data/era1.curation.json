@@ -1,30 +1,118 @@
 {
   "_comment": "Curation overlay — Kaimi-authored, ALWAYS wins over harvested data. Keys are '<seriesKey>#<number>' from scripts/scope.era1.js. Fields: tier (essential|worth_it|completionist), event (bool), blurb, trade_title, marvel_url, cover_url, in_scope:false to drop, lanes_add/lanes_remove. Seeded from the wireframe's sample checkpoints, Aug 27 2026.",
-
-  "ff#1":       { "tier": "essential", "blurb": "The universe begins.",
-                  "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/20/519b7424af23c/detail.webp" },
-  "ff#2":       { "tier": "worth_it", "blurb": "The Skrulls arrive." },
-  "ff#3":       { "tier": "completionist", "blurb": "First costumes, first HQ." },
-  "ff#4":       { "tier": "essential", "blurb": "Namor returns - the first link back to the 40s." },
-  "ff#5":       { "tier": "essential", "blurb": "Doctor Doom debuts." },
-  "hulk#1":     { "tier": "essential", "blurb": "The gamma bomb goes off." },
-  "hulk#2":     { "tier": "completionist", "blurb": "The Hulk turns green." },
-  "af#15":      { "tier": "essential", "blurb": "With great power - Spider-Man debuts." },
-  "jim#83":     { "tier": "essential", "blurb": "The hammer is lifted." },
-  "tta#35":     { "tier": "worth_it", "blurb": "Ant-Man suits up." },
-  "asm#1":      { "tier": "essential", "blurb": "Spidey meets the FF - the web connects." },
-  "tos#39":     { "tier": "essential", "blurb": "Iron Man builds the armor." },
-  "st#110":     { "tier": "worth_it", "blurb": "Doctor Strange opens the door." },
-  "asm#3":      { "tier": "worth_it", "blurb": "Doctor Octopus debuts." },
-  "xmen#1":     { "tier": "essential", "blurb": "The first class enrolls." },
-  "avengers#1": { "tier": "essential", "event": true, "blurb": "The lanes converge." },
-  "avengers#2": { "tier": "worth_it", "blurb": "The Hulk quits the team." },
-  "avengers#4": { "tier": "essential", "blurb": "Captain America thaws out." },
-  "dd#1":       { "tier": "worth_it", "blurb": "The devil of Hell's Kitchen." },
-  "ff#25":      { "lanes_add": ["avengers"] },
-  "ff#26":      { "lanes_add": ["avengers"] },
-  "st#114":     { "blurb": "Not the real Cap - the Acrobat fakes the return. But Marvel is asking the question, and the answer arrives in Avengers #4." },
-  "tos#52":     { "tier": "worth_it", "blurb": "Black Widow debuts." },
-  "tos#57":     { "tier": "worth_it", "blurb": "Hawkeye debuts." },
-  "ffann#3":    { "tier": "essential", "event": true, "blurb": "The wedding of Reed and Sue - the whole universe shows up." }
+  "ff#1": {
+    "tier": "essential",
+    "blurb": "The universe begins.",
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/20/519b7424af23c/detail.webp"
+  },
+  "ff#2": {
+    "tier": "worth_it",
+    "blurb": "The Skrulls arrive."
+  },
+  "ff#3": {
+    "tier": "completionist",
+    "blurb": "First costumes, first HQ."
+  },
+  "ff#4": {
+    "tier": "essential",
+    "blurb": "Namor returns - the first link back to the 40s."
+  },
+  "ff#5": {
+    "tier": "essential",
+    "blurb": "Doctor Doom debuts."
+  },
+  "hulk#1": {
+    "tier": "essential",
+    "blurb": "The gamma bomb goes off.",
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/a0/59933ea5b5c2e/detail.webp"
+  },
+  "hulk#2": {
+    "tier": "completionist",
+    "blurb": "The Hulk turns green."
+  },
+  "af#15": {
+    "tier": "essential",
+    "blurb": "With great power - Spider-Man debuts.",
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/f/10/598363848588e/detail.webp"
+  },
+  "jim#83": {
+    "tier": "essential",
+    "blurb": "The hammer is lifted.",
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/2/80/5a83133fa0008/detail.webp"
+  },
+  "tta#35": {
+    "tier": "worth_it",
+    "blurb": "Ant-Man suits up."
+  },
+  "asm#1": {
+    "tier": "essential",
+    "blurb": "Spidey meets the FF - the web connects."
+  },
+  "tos#39": {
+    "tier": "essential",
+    "blurb": "Iron Man builds the armor.",
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/b0/536d69b8ae3b4/detail.webp"
+  },
+  "st#110": {
+    "tier": "worth_it",
+    "blurb": "Doctor Strange opens the door.",
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/8/c0/4bc480360bd1f/detail.webp"
+  },
+  "asm#3": {
+    "tier": "worth_it",
+    "blurb": "Doctor Octopus debuts."
+  },
+  "xmen#1": {
+    "tier": "essential",
+    "blurb": "The first class enrolls.",
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/c/f0/589ddfc222e9c/detail.webp"
+  },
+  "avengers#1": {
+    "tier": "essential",
+    "event": true,
+    "blurb": "The lanes converge.",
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/d0/519b819d54e34/detail.webp"
+  },
+  "avengers#2": {
+    "tier": "worth_it",
+    "blurb": "The Hulk quits the team."
+  },
+  "avengers#4": {
+    "tier": "essential",
+    "blurb": "Captain America thaws out.",
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/a/03/5851685f5b114/detail.webp"
+  },
+  "dd#1": {
+    "tier": "worth_it",
+    "blurb": "The devil of Hell's Kitchen.",
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/7/10/51894efb25f92/detail.webp"
+  },
+  "ff#25": {
+    "lanes_add": [
+      "avengers"
+    ]
+  },
+  "ff#26": {
+    "lanes_add": [
+      "avengers"
+    ]
+  },
+  "st#114": {
+    "blurb": "Not the real Cap - the Acrobat fakes the return. But Marvel is asking the question, and the answer arrives in Avengers #4."
+  },
+  "tos#52": {
+    "tier": "worth_it",
+    "blurb": "Black Widow debuts.",
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/30/536d5bd4362ea/detail.webp"
+  },
+  "tos#57": {
+    "tier": "worth_it",
+    "blurb": "Hawkeye debuts.",
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/a/40/536d59cd9bd58/detail.webp"
+  },
+  "ffann#3": {
+    "tier": "essential",
+    "event": true,
+    "blurb": "The wedding of Reed and Sue - the whole universe shows up."
+  }
 }
