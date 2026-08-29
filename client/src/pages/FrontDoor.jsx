@@ -24,10 +24,6 @@ export default function FrontDoor() {
         {era.era.name} &middot; {era.era.yearStart}&ndash;{era.era.yearEnd} &middot; an unofficial fan reading map
       </div>
       <header className="masthead">
-        <div className="mast-stamps" aria-hidden="true">
-          <span className="mast-burst disp">Est. 1961</span>
-          <span className="mast-stamp meta">Fan-made &middot; unofficial</span>
-        </div>
         <h1 className="disp">{config.name}</h1>
         <div className="meta sub">{config.tagline}</div>
         <p className="fanline">
