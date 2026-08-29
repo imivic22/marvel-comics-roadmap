@@ -146,18 +146,123 @@ function harvestLanes(issues) {
   return laneMap;
 }
 
-// ── 3. Titles (lead comic-story title per issue, for flavor) ────────────────
-function harvestTitles(issues) {
+// ── 3. Lead stories: title + creator credits per issue ───────────────────────
+// The lead comic story supplies the display title AND the credits line
+// (writer · penciller) — the era's soul is literally Lee/Kirby/Ditko.
+function harvestStories(issues) {
   const ids = issues.map((i) => i.gcd_id).join(',');
   const rows = q(`
-    SELECT s.issue_id, s.title FROM gcd_story s
+    SELECT s.id, s.issue_id, s.sequence_number, s.title FROM gcd_story s
     JOIN gcd_story_type t ON t.id = s.type_id
-    WHERE s.issue_id IN (${ids}) AND t.name = 'comic story' AND s.deleted = 0 AND s.title != ''
+    WHERE s.issue_id IN (${ids}) AND t.name = 'comic story' AND s.deleted = 0
     ORDER BY s.issue_id, s.sequence_number
   `);
   const titles = new Map();
-  for (const r of rows) if (!titles.has(r.issue_id)) titles.set(r.issue_id, r.title);
-  return titles;
+  const leadStory = new Map(); // issue_id -> first comic story id
+  for (const r of rows) {
+    if (!leadStory.has(r.issue_id)) leadStory.set(r.issue_id, r.id);
+    if (!titles.has(r.issue_id) && r.title) titles.set(r.issue_id, r.title);
+  }
+
+  const storyIds = [...leadStory.values()];
+  const credRows = storyIds.length
+    ? q(`
+      SELECT sc.story_id, ct.name AS role, cnd.name AS person
+      FROM gcd_story_credit sc
+      JOIN gcd_creator_name_detail cnd ON cnd.id = sc.creator_id
+      JOIN gcd_credit_type ct ON ct.id = sc.credit_type_id
+      WHERE sc.story_id IN (${storyIds.join(',')}) AND sc.deleted = 0
+        AND ct.name IN ('script', 'pencils', 'pencils and inks', 'pencils, inks and colors', 'pencils, inks, and letters', 'painting')
+    `)
+    : [];
+  const byStory = new Map(); // story_id -> {writers:[], artists:[]}
+  for (const r of credRows) {
+    if (!byStory.has(r.story_id)) byStory.set(r.story_id, { writers: [], artists: [] });
+    const slot = r.role === 'script' ? 'writers' : 'artists';
+    const list = byStory.get(r.story_id)[slot];
+    if (!list.includes(r.person)) list.push(r.person);
+  }
+  const credits = new Map(); // issue_id -> 'Stan Lee · Jack Kirby'
+  for (const [issueId, storyId] of leadStory) {
+    const c = byStory.get(storyId);
+    if (!c) continue;
+    const names = [...c.writers.slice(0, 2), ...c.artists.slice(0, 2).filter((a) => !c.writers.includes(a))];
+    if (names.length) credits.set(issueId, names.join(' · '));
+  }
+  return { titles, credits };
+}
+
+// ── 3b. First appearances (computed, strict) ─────────────────────────────────
+// A character gets a "1st" badge on their earliest in-scope issue IF the
+// character genuinely debuted in this era (GCD year_first_published >= era
+// start — Golden Age returnees like Namor and Cap are correctly excluded) AND
+// they matter (3+ in-scope appearances). Max 2 badges per issue.
+function harvestDebuts(issues) {
+  const ids = issues.map((i) => i.gcd_id).join(',');
+  const rows = q(`
+    SELECT DISTINCT s.issue_id, ch.id AS char_id, ch.name, ch.year_first_published AS yfp
+    FROM gcd_story_character sc
+    JOIN gcd_story s ON s.id = sc.story_id
+    JOIN gcd_story_type t ON t.id = s.type_id
+    JOIN gcd_character_name_detail cnd ON cnd.id = sc.character_id
+    JOIN gcd_character ch ON ch.id = cnd.character_id
+    WHERE s.issue_id IN (${ids}) AND t.name = 'comic story'
+      AND sc.deleted = 0 AND sc.is_flashback = 0
+      AND ch.year_first_published >= ${SCOPE.ERA.yearStart}
+  `);
+  const order = new Map(issues.map((i, idx) => [i.gcd_id, idx])); // publication order
+  const byChar = new Map(); // char_id -> {name, count, firstIssue}
+  for (const r of rows) {
+    if (!order.has(r.issue_id)) continue;
+    if (!byChar.has(r.char_id)) byChar.set(r.char_id, { name: r.name, count: 0, first: r.issue_id });
+    const c = byChar.get(r.char_id);
+    c.count++;
+    if (order.get(r.issue_id) < order.get(c.first)) c.first = r.issue_id;
+  }
+  // GCD stores hero and civilian identities as SEPARATE characters linked by
+  // an 'alias of' relation (Doctor Doom <-> Victor Von Doom). Merge those
+  // groups so a debut badges once, preferring the costumed name.
+  const charIds = [...byChar.keys()];
+  const aliasRows = charIds.length
+    ? q(`
+      SELECT r.from_character_id AS a, r.to_character_id AS b
+      FROM gcd_character_relation r
+      JOIN gcd_character_relation_type rt ON rt.id = r.relation_type_id
+      WHERE rt.type = 'alias of'
+        AND r.from_character_id IN (${charIds.join(',')})
+        AND r.to_character_id IN (${charIds.join(',')})
+    `)
+    : [];
+  const root = new Map(charIds.map((id) => [id, id]));
+  const find = (x) => (root.get(x) === x ? x : (root.set(x, find(root.get(x))), root.get(x)));
+  for (const { a, b } of aliasRows) root.set(find(a), find(b));
+
+  const LANE_NAMES = new Set(SCOPE.LANES.map((l) => l.name));
+  const groups = new Map(); // root -> merged {name, count, first}
+  for (const [id, c] of byChar) {
+    const r = find(id);
+    if (!groups.has(r)) {
+      groups.set(r, { ...c });
+      continue;
+    }
+    const g = groups.get(r);
+    g.count = Math.max(g.count, c.count);
+    if (order.get(c.first) < order.get(g.first)) g.first = c.first;
+    // Name preference: a lane/hero name wins; otherwise keep the higher count's.
+    if (LANE_NAMES.has(c.name) || (!LANE_NAMES.has(g.name) && c.count > g.count)) g.name = c.name;
+  }
+
+  const debuts = new Map(); // issue_id -> [{name, count}]
+  for (const c of groups.values()) {
+    if (c.count < 3) continue; // one-off characters don't badge
+    if (!debuts.has(c.first)) debuts.set(c.first, []);
+    debuts.get(c.first).push({ name: c.name, count: c.count });
+  }
+  for (const [issueId, list] of debuts) {
+    list.sort((a, b) => b.count - a.count);
+    debuts.set(issueId, list.slice(0, 2).map((d) => d.name));
+  }
+  return debuts;
 }
 
 // ── 4. Merge curation overlay (manual > harvested, always) ──────────────────
@@ -170,13 +275,15 @@ function main() {
   console.log(`[harvest] dump: ${DB}`);
   const issues = harvestIssues();
   const laneMap = harvestLanes(issues);
-  const titles = harvestTitles(issues);
+  const { titles, credits } = harvestStories(issues);
   const curation = loadCuration();
 
   // Order the road: on-sale date first, cover-month fallback; stable tiebreak.
   issues.sort((a, b) =>
     a.sort_date.localeCompare(b.sort_date) || a.series.localeCompare(b.series) || a.number - b.number
   );
+  // Debuts need publication order — computed on the sorted road.
+  const debuts = harvestDebuts(issues);
 
   let dropped = 0;
   const out = [];
@@ -193,6 +300,8 @@ function main() {
       number: i.number,
       display: `${i.series} #${i.number}`,
       story_title: titles.get(i.gcd_id) || null,
+      credits: credits.get(i.gcd_id) || null,
+      debuts: debuts.get(i.gcd_id) || [],
       cover_date: i.cover_date,
       on_sale_date: i.on_sale_date,
       sort_date: i.sort_date,

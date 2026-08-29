@@ -336,6 +336,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .t-c .corner span { display: none; }
 .t-w .slogo { font-size: 8.5px; } .t-c .slogo { display: none; }
 .nmeta { margin-top: 9px; opacity: 0.75; }
+.ncredits { opacity: 0.55; margin-top: 2px; }
+.debuts { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
+.debut {
+  display: inline-block; background: var(--yellow); border: 2px solid var(--ink);
+  padding: 2px 7px; font-weight: 700; letter-spacing: 0.5px;
+  transform: rotate(-2deg); box-shadow: 2px 2px 0 var(--ink);
+}
 .nblurb { font-style: italic; font-size: 13px; max-width: 200px; margin-top: 2px; }
 .stamp {
   position: absolute; left: -8%; right: -8%; top: 36%; z-index: 2;

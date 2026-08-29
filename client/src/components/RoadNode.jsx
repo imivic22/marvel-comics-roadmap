@@ -118,6 +118,14 @@ function RoadNode({ issue, slot, nodeColor, activeLaneColor, inActiveLane, viewM
         {isPin && <div className="pin disp">You are here</div>}
       </div>
       <div className="meta nmeta">{issue.display} &middot; {shortDate(issue.cover_date)}</div>
+      {issue.credits && <div className="meta ncredits">{issue.credits}</div>}
+      {issue.debuts && issue.debuts.length > 0 && (
+        <div className="debuts">
+          {issue.debuts.map((d) => (
+            <span key={d} className="debut meta">1st: {d}</span>
+          ))}
+        </div>
+      )}
       {issue.blurb && <div className="nblurb">{issue.blurb}</div>}
       {issue.event && <div className="eflag meta">Event &middot; lanes converge</div>}
       <ReadLinks issue={issue} />
