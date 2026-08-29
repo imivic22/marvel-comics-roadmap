@@ -12,7 +12,8 @@
   },
   "ff#3": {
     "tier": "completionist",
-    "blurb": "First costumes, first HQ."
+    "blurb": "First costumes, first HQ.",
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/40/536d726cd5114/detail.webp"
   },
   "ff#4": {
     "tier": "essential",
@@ -31,7 +32,8 @@
   },
   "hulk#2": {
     "tier": "completionist",
-    "blurb": "The Hulk turns green."
+    "blurb": "The Hulk turns green.",
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/2/d0/52025d9c0b615/detail.webp"
   },
   "af#15": {
     "tier": "essential",
@@ -97,15 +99,18 @@
   "ff#25": {
     "lanes_add": [
       "avengers"
-    ]
+    ],
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/40/5aaa9a0a87539/detail.webp"
   },
   "ff#26": {
     "lanes_add": [
       "avengers"
-    ]
+    ],
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/4/90/5aaaa0bcec9f3/detail.webp"
   },
   "st#114": {
-    "blurb": "Not the real Cap - the Acrobat fakes the return. But Marvel is asking the question, and the answer arrives in Avengers #4."
+    "blurb": "Not the real Cap - the Acrobat fakes the return. But Marvel is asking the question, and the answer arrives in Avengers #4.",
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/c0/5a625e39d682c/detail.webp"
   },
   "tos#52": {
     "tier": "worth_it",
@@ -122,5 +127,872 @@
     "event": true,
     "blurb": "The wedding of Reed and Sue - the whole universe shows up.",
     "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/b/80/5ad79a13aa41a/detail.webp"
+  },
+  "tta#27": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/70/536d731cd4a67/detail.webp"
+  },
+  "ff#6": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/5/e0/536d70426aa5a/detail.webp"
+  },
+  "ff#7": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/20/5aa838ff0a154/detail.webp"
+  },
+  "jim#84": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/90/5a7b1473c9356/detail.webp"
+  },
+  "st#101": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/b0/66436d3ef2c5e/detail.webp"
+  },
+  "tta#36": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/c/90/536d6fde340df/detail.webp"
+  },
+  "jim#85": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/b/e0/5a7b1f60bfc24/detail.webp"
+  },
+  "tta#37": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/b0/536d6fa682524/detail.webp"
+  },
+  "ff#8": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/b/a0/536d6b1ad14ac/detail.webp"
+  },
+  "st#102": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/4/00/66436d3f07d95/detail.webp"
+  },
+  "ff#9": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/80/536d6ae87b0f2/detail.webp"
+  },
+  "jim#86": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/f/30/5a7b1e71aece7/detail.webp"
+  },
+  "hulk#4": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/c0/50b3d699482be/detail.webp"
+  },
+  "st#103": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/e0/66436d3ef2f6d/detail.webp"
+  },
+  "tta#38": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/f0/536d6ab176939/detail.webp"
+  },
+  "jim#87": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/d0/4f673b790771a/detail.webp"
+  },
+  "tta#39": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/d0/536d6a7ed8a64/detail.webp"
+  },
+  "st#104": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/60/66436d3ef34b1/detail.webp"
+  },
+  "ff#11": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/d/00/56689addc81dd/detail.webp"
+  },
+  "jim#88": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/80/5a7b27dc84e61/detail.webp"
+  },
+  "st#105": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/b/c0/4bc371c32cfc3/detail.webp"
+  },
+  "tta#40": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/b0/536d6a1e5df75/detail.webp"
+  },
+  "jim#89": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/00/5a7b2ca765305/detail.webp"
+  },
+  "tta#41": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/7/20/536d69862df4b/detail.webp"
+  },
+  "ff#12": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/40/5ad773728bb30/detail.webp"
+  },
+  "st#106": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/b0/4bc371c837863/detail.webp"
+  },
+  "ff#13": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/b0/5ad7730896b2d/detail.webp"
+  },
+  "jim#90": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/20/5a7b3133c5880/detail.webp"
+  },
+  "st#107": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/b/f0/4bc371cd37cf0/detail.webp"
+  },
+  "tos#40": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/7/70/5e386ff0973e7/detail.webp"
+  },
+  "tta#42": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/f/40/536d68bee1aad/detail.webp"
+  },
+  "jim#91": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/70/5a7b677f3b23c/detail.webp"
+  },
+  "tta#43": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/4/80/536d688e528d7/detail.webp"
+  },
+  "ff#14": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/f/40/4c364ecac83ce/detail.webp"
+  },
+  "st#108": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/5/b0/4bc371d21317d/detail.webp"
+  },
+  "tos#41": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/4/50/5e387d7377d62/detail.webp"
+  },
+  "asm#2": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/4/50/5192af7c78397/detail.webp"
+  },
+  "jim#92": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/f/60/5a7b6d56dd7aa/detail.webp"
+  },
+  "sgtfury#1": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/7/90/59933e964e5fc/detail.webp"
+  },
+  "tta#44": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/50/536d67a817b20/detail.webp"
+  },
+  "ff#15": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/b/f0/4bb7a712d43ed/detail.webp"
+  },
+  "st#109": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/1/03/66436d3f08101/detail.webp"
+  },
+  "tos#42": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/e0/5e3893e0bcf66/detail.webp"
+  },
+  "jim#93": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/b/a0/5a7b72b0a5cc3/detail.webp"
+  },
+  "tta#45": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/a/00/536d66acc948e/detail.webp"
+  },
+  "ff#16": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/e0/5ddd7e76c1735/detail.webp"
+  },
+  "tos#43": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/f/70/5e3980c120200/detail.webp"
+  },
+  "jim#94": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/d0/5a7c6183c9e27/detail.webp"
+  },
+  "sgtfury#2": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/b/d0/5df012ca174fd/detail.webp"
+  },
+  "tta#46": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/70/536d667c3141e/detail.webp"
+  },
+  "ff#17": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/b0/4c364f641c97b/detail.webp"
+  },
+  "st#111": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/a0/57bde6166f1e3/detail.webp"
+  },
+  "tos#44": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/7/50/5e39826f26f5e/detail.webp"
+  },
+  "jim#95": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/7/30/5a7c677c5943f/detail.webp"
+  },
+  "tta#47": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/80/536d6541d9c41/detail.webp"
+  },
+  "ff#18": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/e/d0/4bb793bdad2d0/detail.webp"
+  },
+  "st#112": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/4/80/66436d5d88e75/detail.webp"
+  },
+  "stann#2": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/7/00/4bb6378f939b2/detail.webp"
+  },
+  "tos#45": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/d0/5e398d145c7f0/detail.webp"
+  },
+  "asm#4": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/70/5192af91b4545/detail.webp"
+  },
+  "ffann#1": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/f0/5ad769d1d8f70/detail.webp"
+  },
+  "jim#96": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/a0/5a7c6dda44882/detail.webp"
+  },
+  "sgtfury#3": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/8/d0/5df102b390ae6/detail.webp"
+  },
+  "tta#48": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/20/536d64b05eac5/detail.webp"
+  },
+  "ff#19": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/5/b0/4c365d7a150b1/detail.webp"
+  },
+  "st#113": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/a/10/66436d5e9c6cd/detail.webp"
+  },
+  "tos#46": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/7/30/5e3995ab6567c/detail.webp"
+  },
+  "asm#5": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/40/5192af9cf240c/detail.webp"
+  },
+  "jim#97": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/7/10/5a7c74853ad88/detail.webp"
+  },
+  "tta#49": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/a0/536d63e2bea78/detail.webp"
+  },
+  "ff#20": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/1/e0/56689f74e6609/detail.webp"
+  },
+  "tos#47": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/b/03/536d6379d7301/detail.webp"
+  },
+  "asm#6": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/00/5192b08351c2f/detail.webp"
+  },
+  "jim#98": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/60/5a7c7b39ae613/detail.webp"
+  },
+  "sgtfury#4": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/00/5df10c5532b74/detail.webp"
+  },
+  "tta#50": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/f0/536d627268ce5/detail.webp"
+  },
+  "xmen#2": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/2/c0/589de0deb7afc/detail.webp"
+  },
+  "ff#21": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/00/52616d13adcb9/detail.webp"
+  },
+  "st#115": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/c/60/57bde5b6b6b16/detail.webp"
+  },
+  "tos#48": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/5/b0/536d62a7b0c21/detail.webp"
+  },
+  "asm#7": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/10/5192b07cf1e70/detail.webp"
+  },
+  "jim#99": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/70/5a7c8142028d9/detail.webp"
+  },
+  "tta#51": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/d0/536d61d5cf49d/detail.webp"
+  },
+  "ff#22": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/00/536d623d2811b/detail.webp"
+  },
+  "st#116": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/8/d0/57bde5a32d006/detail.webp"
+  },
+  "tos#49": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/50/5cb73601cd738/detail.webp"
+  },
+  "asm#8": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/e/03/5192b06f39891/detail.webp"
+  },
+  "jim#100": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/a/40/5a7c8795e2e4f/detail.webp"
+  },
+  "sgtfury#5": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/c/a0/5df11e67a5bf8/detail.webp"
+  },
+  "tta#52": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/b/03/536d5d0813793/detail.webp"
+  },
+  "xmen#3": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/c/60/589de2c6a0bb6/detail.webp"
+  },
+  "ff#23": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/2/30/5aaa8ddd7b52f/detail.webp"
+  },
+  "st#117": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/c/30/57bde5c717bb0/detail.webp"
+  },
+  "tos#50": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/a/00/5cb7378536ffb/detail.webp"
+  },
+  "asm#9": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/1/60/660d59557854e/detail.webp"
+  },
+  "jim#101": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/c/90/5a7c8f5d1c47b/detail.webp"
+  },
+  "tta#53": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/03/6467c1c872216/detail.webp"
+  },
+  "avengers#3": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/f/03/4e8f156675036/detail.webp"
+  },
+  "ff#24": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/30/5aaa941375e53/detail.webp"
+  },
+  "st#118": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/80/4bc372b964ee3/detail.webp"
+  },
+  "tos#51": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/a0/536d5c7f64c50/detail.webp"
+  },
+  "asm#10": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/c0/5c93b87d223ef/detail.webp"
+  },
+  "jim#102": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/c/40/5a7ca49bbe345/detail.webp"
+  },
+  "sgtfury#6": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/2/10/5a58eea4b0cde/detail.webp"
+  },
+  "tta#54": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/c/50/55c4db1d9eb08/detail.webp"
+  },
+  "xmen#4": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/d/60/589de3be4c9d8/detail.webp"
+  },
+  "st#119": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/a/10/66436d5e9cdf3/detail.webp"
+  },
+  "asm#11": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/2/20/5c93ba7dcbf3a/detail.webp"
+  },
+  "jim#103": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/8/e0/5a7caa55c1490/detail.webp"
+  },
+  "tta#55": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/f0/55c4dc870b88e/detail.webp"
+  },
+  "st#120": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/c/c0/57bde5ed262d8/detail.webp"
+  },
+  "tos#53": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/80/536d5b6e3ae64/detail.webp"
+  },
+  "asm#12": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/e/50/660d595578724/detail.webp"
+  },
+  "jim#104": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/20/5a7cb11fe7047/detail.webp"
+  },
+  "sgtfury#7": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/f/70/5df12dcd6c58c/detail.webp"
+  },
+  "tta#56": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/f/e0/55c4de8dedc74/detail.webp"
+  },
+  "avengers#5": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/4/90/4e8f18e485558/detail.webp"
+  },
+  "xmen#5": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/4/30/589de49c80029/detail.webp"
+  },
+  "ff#27": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/8/90/5aaab48a32435/detail.webp"
+  },
+  "st#121": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/f0/4bc372c818588/detail.webp"
+  },
+  "tos#54": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/60/536d5b048d2e5/detail.webp"
+  },
+  "asm#13": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/c/40/5c93ba5cf1f61/detail.webp"
+  },
+  "dd#2": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/40/57220d8c515cf/detail.webp"
+  },
+  "jim#105": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/a/10/5a7cb87ab9649/detail.webp"
+  },
+  "tta#57": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/c/30/55c4df81f12da/detail.webp"
+  },
+  "ff#28": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/7/90/5aaabe4ca5fdb/detail.webp"
+  },
+  "st#122": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/50/66436d5eb325a/detail.webp"
+  },
+  "tos#55": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/c/a0/536d5a9e5e1dd/detail.webp"
+  },
+  "asm#14": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/80/5192b1494fda7/detail.webp"
+  },
+  "jim#106": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/2/d0/5a7cc1d6ef7ff/detail.webp"
+  },
+  "sgtfury#8": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/e0/5df146076893b/detail.webp"
+  },
+  "tta#58": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/8/c0/55c4e0fa208a3/detail.webp"
+  },
+  "avengers#6": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/7/10/4e8f1c358b559/detail.webp"
+  },
+  "xmen#6": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/a/c0/589de6a985d8c/detail.webp"
+  },
+  "ff#29": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/f/40/5aaac49d574eb/detail.webp"
+  },
+  "st#123": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/80/66436d5ec151f/detail.webp"
+  },
+  "tos#56": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/50/536d5a332f5de/detail.webp"
+  },
+  "asm#15": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/03/5192b1418397d/detail.webp"
+  },
+  "dd#3": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/b0/57220e529ffcf/detail.webp"
+  },
+  "jim#107": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/c/90/5a7cc82f56cc4/detail.webp"
+  },
+  "tta#59": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/4/70/536d59fd62938/detail.webp"
+  },
+  "ff#30": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/1/20/5aaacabf2370a/detail.webp"
+  },
+  "sgtfury#9": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/f/20/5df14da6c2fd3/detail.webp"
+  },
+  "st#124": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/e0/4bc372d7188f6/detail.webp"
+  },
+  "asm#16": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/b/03/56d72043e5926/detail.webp"
+  },
+  "avengers#7": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/80/4e8f1ca5416d7/detail.webp"
+  },
+  "asmann#1": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/10/580e72b3258a0/detail.webp"
+  },
+  "ffann#2": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/5/f0/5ad790a5a5116/detail.webp"
+  },
+  "jim#108": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/4/10/5a81a9549285f/detail.webp"
+  },
+  "tta#60": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/30/536d571cb74b1/detail.webp"
+  },
+  "xmen#7": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/7/50/589de7d53f750/detail.webp"
+  },
+  "ff#31": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/a/f0/5aaac0dd43121/detail.webp"
+  },
+  "sgtfury#10": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/80/5df15847f0711/detail.webp"
+  },
+  "st#125": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/4/10/66437438b7ae8/detail.webp"
+  },
+  "tos#58": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/e/90/5cb72a1a9e0ac/detail.webp"
+  },
+  "asm#17": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/a0/5c93bab572f93/detail.webp"
+  },
+  "avengers#8": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/03/58519a114854d/detail.webp"
+  },
+  "dd#4": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/8/d0/57220eee02a9a/detail.webp"
+  },
+  "jim#109": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/c/20/5a81b1de2db59/detail.webp"
+  },
+  "tta#61": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/70/536d56b48bc4b/detail.webp"
+  },
+  "ff#32": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/c0/5aaac97448394/detail.webp"
+  },
+  "sgtfury#11": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/80/5df1615c28a49/detail.webp"
+  },
+  "st#126": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/90/66437438aed41/detail.webp"
+  },
+  "tos#59": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/a/10/536d56e6ebe48/detail.webp"
+  },
+  "asm#18": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/70/6387cc57a370a/detail.webp"
+  },
+  "avengers#9": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/c/e0/4e8f1fb34ae88/detail.webp"
+  },
+  "jim#110": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/8/b0/5a81ba2f163c3/detail.webp"
+  },
+  "tta#62": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/e0/536d561f693a6/detail.webp"
+  },
+  "xmen#8": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/d/10/589de8ee8dc00/detail.webp"
+  },
+  "ff#33": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/f/04/5aaad220aced1/detail.webp"
+  },
+  "sgtfury#12": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/c/50/5df2543dbc9d1/detail.webp"
+  },
+  "st#127": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/d/03/66437438b83c3/detail.webp"
+  },
+  "asm#19": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/b0/5810e6df45b66/detail.webp"
+  },
+  "avengers#10": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/10/4e8f2041d81da/detail.webp"
+  },
+  "dd#5": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/2/70/57220fd0c1125/detail.webp"
+  },
+  "jim#111": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/8/30/5a81c011ae4b2/detail.webp"
+  },
+  "tta#63": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/8/d0/536d558a1acb0/detail.webp"
+  },
+  "ff#34": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/2/20/5aabc26ebbf95/detail.webp"
+  },
+  "sgtfury#13": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/30/5df255ac261a9/detail.webp"
+  },
+  "st#128": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/d/80/66437438b1317/detail.webp"
+  },
+  "tos#61": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/60/536d555e1643a/detail.webp"
+  },
+  "asm#20": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/4/00/519645bfa4497/detail.webp"
+  },
+  "avengers#11": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/90/5852aad7846da/detail.webp"
+  },
+  "jim#112": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/20/5a81c582182c2/detail.webp"
+  },
+  "tta#64": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/d/70/536d553223781/detail.webp"
+  },
+  "xmen#9": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/40/58a608440fccc/detail.webp"
+  },
+  "ff#35": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/f/10/5aabd188db4e3/detail.webp"
+  },
+  "st#129": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/c/80/57bde533cd9e0/detail.webp"
+  },
+  "tos#62": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/c/20/519a9dcd03a3f/detail.webp"
+  },
+  "asm#21": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/50/519646a0a187c/detail.webp"
+  },
+  "avengers#12": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/40/5852b38bb0761/detail.webp"
+  },
+  "tos#60": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/50/536d56510fc80/detail.webp"
+  },
+  "dd#6": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/d/00/5722108210f76/detail.webp"
+  },
+  "jim#113": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/40/5a7c623d6238a/detail.webp"
+  },
+  "tta#65": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/20/536d5425b1cde/detail.webp"
+  },
+  "ff#36": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/f/e0/5aabdb973e9d9/detail.webp"
+  },
+  "sgtfury#15": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/c0/4bb56ac928d67/detail.webp"
+  },
+  "st#130": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/4/30/66437438ae87d/detail.webp"
+  },
+  "tos#63": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/4/60/536d5457dd499/detail.webp"
+  },
+  "asm#22": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/4/80/519646f5890ff/detail.webp"
+  },
+  "avengers#13": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/50/5852baeb67090/detail.webp"
+  },
+  "jim#114": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/d/00/5a7c6dc559fc6/detail.webp"
+  },
+  "tta#66": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/4/03/536d53f211690/detail.webp"
+  },
+  "ff#37": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/5/20/5aabe3df6b8ae/detail.webp"
+  },
+  "sgtfury#16": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/e/f0/4bb56abc30c9f/detail.webp"
+  },
+  "st#131": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/03/6643745726a2c/detail.webp"
+  },
+  "tos#64": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/a/03/536d53880f072/detail.webp"
+  },
+  "asm#23": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/70/519646fce0630/detail.webp"
+  },
+  "avengers#14": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/90/5852c3c455d5d/detail.webp"
+  },
+  "dd#7": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/2/c0/5722114a9c1c4/detail.webp"
+  },
+  "jim#115": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/c0/5a7c7581b529d/detail.webp"
+  },
+  "tta#67": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/20/536d4ee06e042/detail.webp"
+  },
+  "ff#38": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/f/60/5aabedea60698/detail.webp"
+  },
+  "sgtfury#17": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/a0/4bb56797a41e4/detail.webp"
+  },
+  "st#132": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/e/e0/664374574f898/detail.webp"
+  },
+  "tos#65": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/40/536d4ea943232/detail.webp"
+  },
+  "asm#24": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/5/03/5196470a27d60/detail.webp"
+  },
+  "avengers#15": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/c/20/5852cccf2fb04/detail.webp"
+  },
+  "jim#116": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/f0/5a7c8170926e8/detail.webp"
+  },
+  "tta#68": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/c/50/536d4e16d0ede/detail.webp"
+  },
+  "xmen#11": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/40/4d49e144c4e0d/detail.webp"
+  },
+  "ff#39": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/e/80/5aabf51d2ec13/detail.webp"
+  },
+  "sgtfury#18": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/a0/4bb56789a9130/detail.webp"
+  },
+  "st#133": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/e/60/66437457579a5/detail.webp"
+  },
+  "tos#66": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/c0/5e3c81c7582cf/detail.webp"
+  },
+  "asm#25": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/c/10/57a4d6a4ed2d1/detail.webp"
+  },
+  "avengers#16": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/a0/4e8f2746403b6/detail.webp"
+  },
+  "dd#8": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/20/572211f637ea3/detail.webp"
+  },
+  "jim#117": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/f/20/5a7c8c0decc07/detail.webp"
+  },
+  "tta#69": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/40/536d4db73e04d/detail.webp"
+  },
+  "ff#40": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/e/f0/5aabfe93c80b1/detail.webp"
+  },
+  "sgtfury#19": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/4/70/4bb567698726f/detail.webp"
+  },
+  "st#134": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/e/70/664374576448f/detail.webp"
+  },
+  "tos#67": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/a0/536d4d86b406e/detail.webp"
+  },
+  "asm#26": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/e/f0/57aa2ec7efa30/detail.webp"
+  },
+  "avengers#17": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/90/5852e7182b5e1/detail.webp"
+  },
+  "jim#118": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/b/c0/5a7ca204ea5f3/detail.webp"
+  },
+  "st#135": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/d/00/57bde4ce3b689/detail.webp"
+  },
+  "tta#70": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/00/536d4d1cbe514/detail.webp"
+  },
+  "xmen#12": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/90/4d49e226c7d51/detail.webp"
+  },
+  "ff#41": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/1/80/5aafbcc7b142b/detail.webp"
+  },
+  "sgtfury#20": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/90/4bb562d39a738/detail.webp"
+  },
+  "tos#68": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/60/536d4d4f24920/detail.webp"
+  },
+  "asm#27": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/b/70/57aa3007dcda2/detail.webp"
+  },
+  "avengers#18": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/c0/4e8f290436edc/detail.webp"
+  },
+  "dd#9": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/20/572212d0ae668/detail.webp"
+  },
+  "jimann#1": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/30/5a831c8ba8901/detail.webp"
+  },
+  "tta#71": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/f/60/536d4cb77acdd/detail.webp"
+  },
+  "asmann#2": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/f0/56d7212d9289c/detail.webp"
+  },
+  "ff#42": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/e/60/5aafc28fb01a1/detail.webp"
+  },
+  "jim#119": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/8/b0/5a7caa1b93702/detail.webp"
+  },
+  "sgtfury#21": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/c/20/4bb562cb81f5c/detail.webp"
+  },
+  "st#136": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/00/4bc3730f0d3e7/detail.webp"
+  },
+  "tos#69": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/8/f0/57b21ad2139de/detail.webp"
+  },
+  "asm#28": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/a0/519656acb17f5/detail.webp"
+  },
+  "avengers#19": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/c0/5852fb4e5c815/detail.webp"
+  },
+  "jim#120": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/10/5a7cb1638e30d/detail.webp"
+  },
+  "sfann#1": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/60/4bb562e629118/detail.webp"
+  },
+  "tta#72": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/c/03/536d4d9724227/detail.webp"
+  },
+  "xmen#13": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/c0/4d49e19e06f5a/detail.webp"
+  },
+  "ff#43": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/80/561d109fd2917/detail.webp"
+  },
+  "sgtfury#22": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/b/80/4bb562bbb901b/detail.webp"
+  },
+  "st#137": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/7/30/66437457c8aff/detail.webp"
+  },
+  "tos#70": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/7/30/536d4dc8688b5/detail.webp"
+  },
+  "asm#29": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/20/57aa3096b2b7d/detail.webp"
+  },
+  "avengers#20": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/b0/585305ccc5585/detail.webp"
+  },
+  "dd#10": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/1/00/5722136f7b778/detail.webp"
+  },
+  "jim#121": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/4/a0/5a7cbd3fa3daa/detail.webp"
+  },
+  "tta#73": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/7/60/536d4d6874fd8/detail.webp"
+  },
+  "ff#44": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/a0/561d1177a775e/detail.webp"
+  },
+  "sgtfury#23": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/f/d0/4bb562a9e9eee/detail.webp"
+  },
+  "st#138": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/d/f0/66437458712e4/detail.webp"
+  },
+  "tos#71": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/d0/51b60a1788c99/detail.webp"
+  },
+  "asm#30": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/c/80/57aa31bfd67f6/detail.webp"
+  },
+  "avengers#21": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/8/03/585408e08d512/detail.webp"
+  },
+  "jim#122": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/b/c0/5a7db0eaa7604/detail.webp"
+  },
+  "tta#74": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/d0/536d4cd61e6f7/detail.webp"
+  },
+  "xmen#14": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/c/90/4d49e28fe2a3c/detail.webp"
+  },
+  "ff#45": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/10/536f08bdaf115/detail.webp"
+  },
+  "sgtfury#24": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/b/b0/5d1a26de0f3b3/detail.webp"
+  },
+  "st#139": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/10/4bc3731e68303/detail.webp"
+  },
+  "tos#72": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/1/40/536d4d0769946/detail.webp"
+  },
+  "asm#31": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/8/b0/57a0bcf7b5004/detail.webp"
+  },
+  "avengers#22": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/1/00/58541487e6c52/detail.webp"
+  },
+  "dd#11": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/f/90/5722141d145d0/detail.webp"
+  },
+  "jim#123": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/b/c0/5a7db8c0a27a2/detail.webp"
+  },
+  "xmen#15": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/90/4d49e09b91dd1/detail.webp"
+  },
+  "sgtfury#25": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/e/e0/5d1fa4c5b5b3d/detail.webp"
+  },
+  "avengers#23": {
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/c/b0/58542213601d1/detail.webp"
   }
 }
