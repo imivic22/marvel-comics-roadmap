@@ -37,6 +37,23 @@ Keys are `<seriesKey>#<number>` (series keys in `scope.era1.js`), e.g. `"ff#1"`.
 
 Un-curated issues render as completionist, ordered by on-sale date, lanes from GCD — the road is complete on day one and sharpens as Kaimi reads.
 
+## Collecting real covers (the collector workflow)
+
+Official Marvel image URLs must be human-collected (no API exists anymore, and
+scraping marvel.com is off-limits). The collector makes it fast (~10s each):
+
+1. `node scripts/make-cover-collector.js` — regenerates `data/cover-collector.html`
+   listing every issue still missing a cover, priority-ordered (events,
+   essentials, worth-its, then the tail).
+2. Open that file in a browser. Per row: search &rarr; open the issue's
+   marvel.com page (original series year!) &rarr; right-click cover &rarr; Copy Image
+   Address &rarr; paste. The box turns green for official URLs, red for anything else.
+3. Download `covers.json` into `data/`, then:
+   `node scripts/apply-covers.js && node scripts/harvest-era1.js`
+
+`apply-covers.js` enforces the rule mechanically: only `cdn.marvel.com` /
+`marvel.com` URLs merge; scans from GCD, Comic Vine, or wikis are rejected.
+
 ## License
 
 `era1.json` derives from GCD data and carries **CC BY-SA 4.0**: the site credits GCD and links each issue back to its comics.org page (`gcd_url`).

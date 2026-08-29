@@ -16,3 +16,7 @@ dist
 
 # GCD dumps — huge local data, never committed
 data/raw/
+
+# Generated collector page + paste file (regenerate as needed)
+data/cover-collector.html
+data/covers.json
