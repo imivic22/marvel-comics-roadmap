@@ -29,6 +29,7 @@ export default function HeroDoor({ lane, issue }) {
           src={issue.cover_url}
           alt={`${issue.display} cover. Cover art copyright Marvel Characters, Inc.`}
           loading="lazy"
+          referrerPolicy="no-referrer"
           onError={() => setImgFailed(true)}
         />
       ) : (

@@ -1,7 +1,8 @@
 {
   "_comment": "Curation overlay — Kaimi-authored, ALWAYS wins over harvested data. Keys are '<seriesKey>#<number>' from scripts/scope.era1.js. Fields: tier (essential|worth_it|completionist), event (bool), blurb, trade_title, marvel_url, cover_url, in_scope:false to drop, lanes_add/lanes_remove. Seeded from the wireframe's sample checkpoints, Aug 27 2026.",
 
-  "ff#1":       { "tier": "essential", "blurb": "The universe begins." },
+  "ff#1":       { "tier": "essential", "blurb": "The universe begins.",
+                  "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/20/519b7424af23c/detail.webp" },
   "ff#2":       { "tier": "worth_it", "blurb": "The Skrulls arrive." },
   "ff#3":       { "tier": "completionist", "blurb": "First costumes, first HQ." },
   "ff#4":       { "tier": "essential", "blurb": "Namor returns - the first link back to the 40s." },

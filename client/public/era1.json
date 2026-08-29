@@ -5,7 +5,7 @@
   "yearStart": 1961,
   "yearEnd": 1965
  },
- "generated_at": "2026-08-27T22:18:54.287Z",
+ "generated_at": "2026-08-29T16:42:37.135Z",
  "source": {
   "name": "Grand Comics Database",
   "dump": "gcd-2026-08-22.db",
@@ -188,7 +188,7 @@
    "blurb": "The universe begins.",
    "trade_title": null,
    "marvel_url": null,
-   "cover_url": null,
+   "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/20/519b7424af23c/detail.webp",
    "gcd_url": "https://www.comics.org/issue/16556/",
    "position": 1
   },

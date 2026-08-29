@@ -105,7 +105,7 @@ function RoadNode({ issue, slot, nodeColor, activeLaneColor, inActiveLane, viewM
         onKeyDown={key}
       >
         {issue.cover_url && !imgFailed ? (
-          <img src={issue.cover_url} alt="" loading="lazy" onError={() => setImgFailed(true)} />
+          <img src={issue.cover_url} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setImgFailed(true)} />
         ) : (
           <>
             <div className="corner" aria-hidden="true"><b>{issue.number}</b><span>10&cent;</span></div>
