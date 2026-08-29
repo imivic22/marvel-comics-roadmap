@@ -47,13 +47,31 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 /* ---- masthead ---- */
 .topline { opacity: 0.65; text-align: center; margin-bottom: 18px; }
-.masthead { text-align: center; margin-bottom: 28px; }
+.masthead { text-align: center; margin-bottom: 28px; position: relative; }
 .masthead h1 {
   font-size: clamp(48px, 9vw, 92px);
   margin: 0;
   text-shadow: 4px 4px 0 var(--red);
 }
 .masthead .sub { margin-top: 12px; opacity: 0.8; }
+.mast-stamps { position: relative; height: 0; }
+.mast-burst {
+  position: absolute; right: 4%; top: -6px; z-index: 2;
+  background: var(--yellow); border: 2px solid var(--ink); padding: 8px 12px;
+  font-size: 13px; transform: rotate(7deg);
+  clip-path: polygon(4% 12%, 12% 0, 88% 4%, 100% 16%, 96% 88%, 86% 100%, 10% 96%, 0 82%);
+}
+.mast-stamp {
+  position: absolute; left: 2%; top: 4px; color: var(--red);
+  border: 2px solid var(--red); padding: 4px 8px; transform: rotate(-8deg); opacity: 0.5;
+}
+.fanline {
+  font-style: italic; font-size: clamp(15px, 2.2vw, 17.5px); max-width: 52ch;
+  margin: 16px auto 0; opacity: 0.9;
+}
+.statstrip { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 16px; opacity: 0.85; }
+.statstrip b { font-size: 15px; font-family: Georgia, serif; letter-spacing: 0; margin-right: 3px; }
+@media (max-width: 700px) { .mast-burst, .mast-stamp { display: none; } }
 
 /* ---- full-road entrance ---- */
 .fullroad {
@@ -206,8 +224,29 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .laneBanner .chip { border-color: var(--ink); }
 .laneBanner .lname { font-size: 19px; }
 .laneBanner .lsub { opacity: 0.65; }
-.toggle { margin-left: auto; background: var(--paper); border: 2px solid var(--ink); padding: 7px 10px; cursor: pointer; }
-.toggle:hover { background: var(--yellow); }
+.seg { margin-left: auto; display: flex; border: 2px solid var(--ink); background: var(--paper); }
+.segbtn { background: var(--paper); border: 0; padding: 7px 10px; cursor: pointer; border-right: 2px solid var(--ink); }
+.segbtn:last-child { border-right: 0; }
+.segbtn:hover { background: var(--yellow); }
+.segbtn.on { background: var(--ink); color: var(--paper); }
+
+/* ---- year chapter header ---- */
+.yearhead { display: flex; align-items: baseline; gap: 16px; margin: 22px 0 0; flex-wrap: wrap; }
+.yh-year { font-size: clamp(44px, 7vw, 72px); text-shadow: 3px 3px 0 var(--yellow); }
+.yh-note { font-style: italic; font-size: 15.5px; opacity: 0.8; max-width: 44ch; }
+
+/* ---- catch-up marker ---- */
+.nodeacts { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.markbtn {
+  background: none; border: 0; padding: 2px 0; margin-top: 5px; cursor: pointer;
+  font-family: 'Courier New', monospace; font-size: 9px; letter-spacing: 0.4px;
+  text-transform: uppercase; opacity: 0.55; text-decoration: underline;
+}
+.markbtn:hover { opacity: 1; color: var(--green); }
+.markbtn.arm {
+  opacity: 1; color: var(--paper); background: var(--green);
+  border: 2px solid var(--ink); text-decoration: none; padding: 3px 7px;
+}
 
 /* ---- the key: how to read the road ---- */
 .keycard {

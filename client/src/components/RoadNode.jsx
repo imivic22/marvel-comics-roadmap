@@ -53,13 +53,14 @@ function Ephemera({ hash }) {
 //   nodeColor       — the issue's own identity color (from its first lane)
 //   activeLaneColor — the color of the lane being viewed (null on the full road)
 //   inActiveLane    — whether this issue is on that lane
-//   focused         — lane-focus mode (off-lane nodes dim but stay clickable)
-// Memoized — only nodes whose state changes re-render on a read/focus flip.
-function RoadNode({ issue, slot, nodeColor, activeLaneColor, inActiveLane, focused, isRead, isPin, onToggleRead }) {
+//   viewMode        — 'only' (off-lane not rendered), 'dim', or 'full'
+//   markPending/markCount/onMarkUpTo — the two-click catch-up marker
+// Memoized — only nodes whose state changes re-render on a read/mode flip.
+function RoadNode({ issue, slot, nodeColor, activeLaneColor, inActiveLane, viewMode, isRead, isPin, onToggleRead, markPending, markCount, onMarkUpTo }) {
   const openFeedback = useFeedback();
   const abbr = ABBR[issue.ref.split('#')[0]] || issue.series.slice(0, 2).toUpperCase();
   const laneActive = activeLaneColor !== null;
-  const dimmed = laneActive && focused && !inActiveLane;
+  const dimmed = laneActive && viewMode === 'dim' && !inActiveLane;
   const lanemark = laneActive && inActiveLane;
   // Paste-up jitter: covers sit a touch crooked, like they were glued down by
   // hand. Deterministic per issue; events stand straight (they earned it).
@@ -118,7 +119,14 @@ function RoadNode({ issue, slot, nodeColor, activeLaneColor, inActiveLane, focus
       {issue.blurb && <div className="nblurb">{issue.blurb}</div>}
       {issue.event && <div className="eflag meta">Event &middot; lanes converge</div>}
       <ReadLinks issue={issue} />
-      <button className="flagbtn" onClick={() => openFeedback(issue.display)}>Report an error</button>
+      <div className="nodeacts">
+        {!isRead && (
+          <button className={`markbtn ${markPending ? 'arm' : ''}`} onClick={onMarkUpTo}>
+            {markPending ? `Confirm - stamp ${markCount} read` : 'Mark road read to here'}
+          </button>
+        )}
+        <button className="flagbtn" onClick={() => openFeedback(issue.display)}>Report an error</button>
+      </div>
     </div>
   );
 }

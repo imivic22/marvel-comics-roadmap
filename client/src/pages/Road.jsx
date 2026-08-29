@@ -14,7 +14,7 @@ export function refHash(s) {
 }
 
 // Pick a lateral slot (p0..p5) per node from its hash, never repeating the
-// previous slot — an irregular wander instead of the old 4-step weave.
+// previous slot — an irregular wander instead of a mechanical weave.
 function computeSlots(issues) {
   const slots = [];
   let prev = -1;
@@ -27,16 +27,32 @@ function computeSlots(issues) {
   return slots;
 }
 
-// The road. One dataset, two views: the full publication-order road, and the
-// same road with one hero's lane lit (laneId in the URL). Chapters = years.
-// Behavior per the wireframe + handoff §7.
+// A fan's one-line note for each chapter of the era.
+const YEAR_NOTES = {
+  1961: 'A rocket, a bet, and four changed lives. The universe begins quietly.',
+  1962: 'The year it explodes: a spider bite, a gamma bomb, a hammer in a cave.',
+  1963: 'The teams assemble. The lanes start crossing.',
+  1964: 'The 40s come back: Cap thaws out, and a blind lawyer starts swinging.',
+  1965: 'The universe settles in for the long game. Somebody even gets married.',
+};
+
+// Lane view modes: 'only' = just the lane, condensed (default — the clean fan
+// walk); 'dim' = the lane lit inside the full road (context); 'full' = the
+// whole road, lane ringed. No lane -> always the full road.
+const MODES = [
+  { id: 'only', label: 'Lane only' },
+  { id: 'dim', label: 'Dim the rest' },
+  { id: 'full', label: 'Full road' },
+];
+
 export default function Road() {
   const { laneId } = useParams();
   const { era, error, loading } = useEra();
   const { read, toggle, importRefs } = useProgress();
   const trailRef = useRef(null);
   const svgRef = useRef(null);
-  const [focused, setFocused] = useState(true);
+  const [mode, setMode] = useState('only');
+  const [pendingMark, setPendingMark] = useState(null); // ref awaiting confirm
 
   const lane = useMemo(
     () => (era && laneId ? era.lanes.find((l) => l.id === laneId && !l.locked) || null : null),
@@ -48,12 +64,15 @@ export default function Road() {
   }, [era]);
 
   const inLane = useCallback((issue) => !lane || issue.lanes.includes(lane.id), [lane]);
+  const laneActive = !!lane;
+  const effMode = laneActive ? mode : 'full';
 
-  // The active sequence decides the pin: lane+focus walks lane nodes only.
+  // The active sequence decides the pin and bulk-marking: in 'only'/'dim' the
+  // walk is the lane; in 'full' it is the whole road.
   const activeSeq = useMemo(() => {
     if (!era) return [];
-    return lane && focused ? era.issues.filter(inLane) : era.issues;
-  }, [era, lane, focused, inLane]);
+    return laneActive && effMode !== 'full' ? era.issues.filter(inLane) : era.issues;
+  }, [era, laneActive, effMode, inLane]);
   const pinRef = useMemo(() => {
     const next = activeSeq.find((i) => !read.has(i.ref));
     return next ? next.ref : null;
@@ -64,19 +83,40 @@ export default function Road() {
     return i ? i.year : null;
   }, [era, pinRef]);
 
-  // Chapter (year) being viewed — defaults to wherever the pin is.
   const [year, setYear] = useState(null);
   useEffect(() => {
     if (era && year === null) setYear(pinYear || era.chapters[0]);
   }, [era, year, pinYear]);
 
-  const visible = useMemo(
-    () => (era && year ? era.issues.filter((i) => i.year === year) : []),
-    [era, year]
-  );
+  // 'only' condenses: off-lane issues are not rendered at all, so the road
+  // shrinks to the lane's own stops (no dead space, no mile-long dashes).
+  const visible = useMemo(() => {
+    if (!era || !year) return [];
+    const inYear = era.issues.filter((i) => i.year === year);
+    return effMode === 'only' ? inYear.filter(inLane) : inYear;
+  }, [era, year, effMode, inLane]);
   const slots = useMemo(() => computeSlots(visible), [visible]);
 
-  // ── The winding dashed road: an SVG path through visible cover centers ────
+  // Catch-up marking: stamp everything up to this stop (in the active walk)
+  // in one action. Two-click inline confirm — no popups, no nagging.
+  const markUpTo = useCallback(
+    (issue) => {
+      const refs = activeSeq
+        .filter((i) => i.position <= issue.position && !read.has(i.ref))
+        .map((i) => i.ref);
+      importRefs(refs);
+      setPendingMark(null);
+    },
+    [activeSeq, read, importRefs]
+  );
+  const pendingCount = useMemo(() => {
+    if (!pendingMark || !era) return 0;
+    const target = era.issues.find((i) => i.ref === pendingMark);
+    if (!target) return 0;
+    return activeSeq.filter((i) => i.position <= target.position && !read.has(i.ref)).length;
+  }, [pendingMark, era, activeSeq, read]);
+
+  // ── The winding dashed road ───────────────────────────────────────────────
   const drawRoad = useCallback(() => {
     const svg = svgRef.current;
     const trail = trailRef.current;
@@ -84,9 +124,7 @@ export default function Road() {
     const box = trail.getBoundingClientRect();
     if (box.width === 0) return;
     svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
-    const nodes = [...trail.querySelectorAll('.node')].filter(
-      (el) => !(lane && focused && el.classList.contains('dimmed'))
-    );
+    const nodes = [...trail.querySelectorAll('.node')].filter((el) => !el.classList.contains('dimmed'));
     const pts = nodes.map((el) => {
       const c = el.querySelector('.ncover').getBoundingClientRect();
       return {
@@ -98,10 +136,8 @@ export default function Road() {
     });
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     if (pts.length < 2) return;
-    // One segment per hop, styled by what you're WALKING TOWARD: the road
-    // thickens and its dashes tighten as a bigger stop approaches, and goes
-    // thin and sparse through completionist stretches — you can feel
-    // something big coming before you see it.
+    // Segments styled by what you're walking TOWARD: the road thickens and
+    // tightens into the big stops, thins out through the completionist miles.
     const SEG = {
       event: { w: 6, dash: '16 6' },
       essential: { w: 5, dash: '14 7' },
@@ -123,15 +159,14 @@ export default function Road() {
       path.setAttribute('opacity', '0.8');
       svg.appendChild(path);
     }
-  }, [lane, focused]);
+  }, [lane]);
 
   useEffect(() => {
     const raf = requestAnimationFrame(drawRoad);
     return () => cancelAnimationFrame(raf);
-  }, [drawRoad, visible, read]);
-  // The trail's height changes whenever its layout settles (chapter switch,
-  // font load, images) — often AFTER the rAF above has already drawn on
-  // partial geometry. Observing the trail itself heals every such race.
+  }, [drawRoad, visible, read, effMode]);
+  // Redraw whenever the trail's geometry settles (chapter switch, fonts,
+  // images, pane resize) — heals every layout race.
   useEffect(() => {
     const trail = trailRef.current;
     if (!trail || typeof ResizeObserver === 'undefined') return;
@@ -158,18 +193,6 @@ export default function Road() {
       window.removeEventListener('resize', onResize);
     };
   }, [drawRoad]);
-
-  // Covers load async when real cover_urls exist — redraw once they settle.
-  useEffect(() => {
-    const trail = trailRef.current;
-    if (!trail) return;
-    const imgs = [...trail.querySelectorAll('img')];
-    if (!imgs.length) return;
-    let pending = imgs.filter((i) => !i.complete).length;
-    if (!pending) return;
-    const done = () => --pending === 0 && drawRoad();
-    imgs.forEach((i) => !i.complete && i.addEventListener('load', done, { once: true }));
-  }, [visible, drawRoad]);
 
   if (loading) return <div className="meta topline">Unrolling the road&hellip;</div>;
   if (error) {
@@ -211,10 +234,19 @@ export default function Road() {
         <div className="laneBanner">
           <span className="chip" style={{ '--hc': lane.color }} aria-hidden="true" />
           <span className="disp lname">{lane.name}'s lane</span>
-          <span className="meta lsub">Lane lit &mdash; same road, same progress</span>
-          <button className="meta toggle" onClick={() => setFocused((f) => !f)}>
-            {focused ? 'Show full road' : 'Focus lane only'}
-          </button>
+          <span className="meta lsub">Same road, same progress</span>
+          <div className="seg" role="group" aria-label="Lane view">
+            {MODES.map((m) => (
+              <button
+                key={m.id}
+                className={`meta segbtn ${mode === m.id ? 'on' : ''}`}
+                aria-pressed={mode === m.id}
+                onClick={() => setMode(m.id)}
+              >
+                {m.label}
+              </button>
+            ))}
+          </div>
         </div>
       )}
 
@@ -227,12 +259,13 @@ export default function Road() {
           <span className="lg"><span className="star" /><span><b>Event</b><em>lanes converge</em></span></span>
           <span className="lg"><span className="pindot" /><span><b>You are here</b><em>next unread</em></span></span>
         </div>
-        <div className="meta keyline">Bigger cover, bolder road = bigger stop &middot; tap a cover to stamp it read &middot; the pin moves to your next unread</div>
+        <div className="meta keyline">Bigger cover, bolder road = bigger stop &middot; tap a cover to stamp it read &middot; already deep in? use &ldquo;mark road to here&rdquo; under any issue</div>
       </div>
 
       <div className="chapters" role="tablist" aria-label="Chapters by year">
         {era.chapters.map((y) => {
-          const count = era.issues.filter((i) => i.year === y).length;
+          const pool = laneActive && effMode !== 'full' ? era.issues.filter(inLane) : era.issues;
+          const count = pool.filter((i) => i.year === y).length;
           return (
             <button
               key={y}
@@ -240,9 +273,10 @@ export default function Road() {
               aria-selected={y === year}
               className={`chap disp ${y === year ? 'on' : ''}`}
               onClick={() => setYear(y)}
+              disabled={count === 0}
             >
               {y}
-              <span className="n">{count} issues</span>
+              <span className="n">{count} issue{count === 1 ? '' : 's'}</span>
             </button>
           );
         })}
@@ -255,6 +289,11 @@ export default function Road() {
         </div>
       )}
 
+      <div className="yearhead">
+        <span className="disp yh-year">{year}</span>
+        <span className="yh-note">{YEAR_NOTES[year] || ''}</span>
+      </div>
+
       <div className="trail" ref={trailRef}>
         <svg id="roadSvg" ref={svgRef} aria-hidden="true" />
         {visible.map((issue, idx) => (
@@ -265,16 +304,20 @@ export default function Road() {
             nodeColor={issue.lanes.length ? laneColors[issue.lanes[0]] : '#5b7c8a'}
             activeLaneColor={lane ? lane.color : null}
             inActiveLane={!lane || issue.lanes.includes(lane.id)}
-            focused={focused}
+            viewMode={effMode}
             isRead={read.has(issue.ref)}
             isPin={issue.ref === pinRef}
             onToggleRead={toggle}
+            markPending={pendingMark === issue.ref}
+            markCount={pendingMark === issue.ref ? pendingCount : 0}
+            onMarkUpTo={() => (pendingMark === issue.ref ? markUpTo(issue) : setPendingMark(issue.ref))}
           />
         ))}
       </div>
 
       <div className="meta footnote">
-        {year}: {visible.length} issues &middot; the full road holds {total} &middot; order = true on-sale dates (Grand Comics Database)
+        {year}: {visible.length} stop{visible.length === 1 ? '' : 's'} &middot; the full road holds {total} issues
+        &middot; order = true on-sale dates &middot; data: Grand Comics Database (CC BY-SA)
       </div>
     </section>
   );
