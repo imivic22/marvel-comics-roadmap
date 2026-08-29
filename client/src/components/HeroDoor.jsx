@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { shortDate } from '../hooks/useEra.js';
 
@@ -17,11 +18,19 @@ export default function HeroDoor({ lane, issue }) {
   const num = issue ? issue.number : null;
   const series = issue ? issue.series : 'Classified';
   const date = issue ? shortDate(issue.cover_date) : '';
+  // If a hotlinked official cover ever 404s or gets blocked, fall back to the
+  // stylized stand-in instead of showing a broken image.
+  const [imgFailed, setImgFailed] = useState(false);
 
   const cover = (
     <div className="hcover" style={{ '--hc': lane.color }}>
-      {issue && issue.cover_url ? (
-        <img src={issue.cover_url} alt={`${issue.display} cover. Cover art copyright Marvel Characters, Inc.`} loading="lazy" />
+      {issue && issue.cover_url && !imgFailed ? (
+        <img
+          src={issue.cover_url}
+          alt={`${issue.display} cover. Cover art copyright Marvel Characters, Inc.`}
+          loading="lazy"
+          onError={() => setImgFailed(true)}
+        />
       ) : (
         <>
           <div className="corner" aria-hidden="true"><b>{locked ? '?' : num}</b><span>10&cent;</span></div>

@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, useState } from 'react';
 import { shortDate } from '../hooks/useEra.js';
 import { useFeedback } from '../feedbackContext.js';
 
@@ -82,6 +82,8 @@ function RoadNode({ issue, slot, nodeColor, activeLaneColor, inActiveLane, viewM
       onToggleRead(issue.ref);
     }
   };
+  // Dead official-cover URL -> stylized stand-in, never a broken image.
+  const [imgFailed, setImgFailed] = useState(false);
 
   return (
     <div
@@ -102,8 +104,8 @@ function RoadNode({ issue, slot, nodeColor, activeLaneColor, inActiveLane, viewM
         onClick={() => onToggleRead(issue.ref)}
         onKeyDown={key}
       >
-        {issue.cover_url ? (
-          <img src={issue.cover_url} alt="" loading="lazy" />
+        {issue.cover_url && !imgFailed ? (
+          <img src={issue.cover_url} alt="" loading="lazy" onError={() => setImgFailed(true)} />
         ) : (
           <>
             <div className="corner" aria-hidden="true"><b>{issue.number}</b><span>10&cent;</span></div>
