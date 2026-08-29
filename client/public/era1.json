@@ -5,7 +5,7 @@
   "yearStart": 1961,
   "yearEnd": 1965
  },
- "generated_at": "2026-08-29T16:53:44.144Z",
+ "generated_at": "2026-08-29T17:22:44.026Z",
  "source": {
   "name": "Grand Comics Database",
   "dump": "gcd-2026-08-22.db",
@@ -211,7 +211,7 @@
    "blurb": "The Skrulls arrive.",
    "trade_title": null,
    "marvel_url": null,
-   "cover_url": null,
+   "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/d0/536d72ee76127/detail.webp",
    "gcd_url": "https://www.comics.org/issue/16727/",
    "position": 2
   },
@@ -278,7 +278,7 @@
    "blurb": "Namor returns - the first link back to the 40s.",
    "trade_title": null,
    "marvel_url": null,
-   "cover_url": null,
+   "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/90/536d717b9e4ba/detail.webp",
    "gcd_url": "https://www.comics.org/issue/16933/",
    "position": 5
   },
@@ -324,7 +324,7 @@
    "blurb": "Doctor Doom debuts.",
    "trade_title": null,
    "marvel_url": null,
-   "cover_url": null,
+   "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/03/5aa8298921154/detail.webp",
    "gcd_url": "https://www.comics.org/issue/17043/",
    "position": 7
   },
@@ -414,7 +414,7 @@
    "blurb": "Ant-Man suits up.",
    "trade_title": null,
    "marvel_url": null,
-   "cover_url": null,
+   "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/80/536d706fd44a5/detail.webp",
    "gcd_url": "https://www.comics.org/issue/17159/",
    "position": 11
   },
@@ -1084,7 +1084,7 @@
    "blurb": "Spidey meets the FF - the web connects.",
    "trade_title": null,
    "marvel_url": null,
-   "cover_url": null,
+   "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/d/40/5196582d03800/detail.webp",
    "gcd_url": "https://www.comics.org/issue/17568/",
    "position": 41
   },
@@ -1620,7 +1620,7 @@
    "blurb": "Doctor Octopus debuts.",
    "trade_title": null,
    "marvel_url": null,
-   "cover_url": null,
+   "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/20/5192af86dd120/detail.webp",
    "gcd_url": "https://www.comics.org/issue/17773/",
    "position": 65
   },
@@ -2348,7 +2348,7 @@
    "blurb": "The Hulk quits the team.",
    "trade_title": null,
    "marvel_url": null,
-   "cover_url": null,
+   "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/90/4e8f177a271eb/detail.webp",
    "gcd_url": "https://www.comics.org/issue/17999/",
    "position": 98
   },
@@ -6743,7 +6743,7 @@
    "blurb": "The wedding of Reed and Sue - the whole universe shows up.",
    "trade_title": null,
    "marvel_url": null,
-   "cover_url": null,
+   "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/b/80/5ad79a13aa41a/detail.webp",
    "gcd_url": "https://www.comics.org/issue/18847/",
    "position": 287
   },

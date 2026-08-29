@@ -7,7 +7,8 @@
   },
   "ff#2": {
     "tier": "worth_it",
-    "blurb": "The Skrulls arrive."
+    "blurb": "The Skrulls arrive.",
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/3/d0/536d72ee76127/detail.webp"
   },
   "ff#3": {
     "tier": "completionist",
@@ -15,11 +16,13 @@
   },
   "ff#4": {
     "tier": "essential",
-    "blurb": "Namor returns - the first link back to the 40s."
+    "blurb": "Namor returns - the first link back to the 40s.",
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/90/536d717b9e4ba/detail.webp"
   },
   "ff#5": {
     "tier": "essential",
-    "blurb": "Doctor Doom debuts."
+    "blurb": "Doctor Doom debuts.",
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/03/5aa8298921154/detail.webp"
   },
   "hulk#1": {
     "tier": "essential",
@@ -42,11 +45,13 @@
   },
   "tta#35": {
     "tier": "worth_it",
-    "blurb": "Ant-Man suits up."
+    "blurb": "Ant-Man suits up.",
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/80/536d706fd44a5/detail.webp"
   },
   "asm#1": {
     "tier": "essential",
-    "blurb": "Spidey meets the FF - the web connects."
+    "blurb": "Spidey meets the FF - the web connects.",
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/d/40/5196582d03800/detail.webp"
   },
   "tos#39": {
     "tier": "essential",
@@ -60,7 +65,8 @@
   },
   "asm#3": {
     "tier": "worth_it",
-    "blurb": "Doctor Octopus debuts."
+    "blurb": "Doctor Octopus debuts.",
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/6/20/5192af86dd120/detail.webp"
   },
   "xmen#1": {
     "tier": "essential",
@@ -75,7 +81,8 @@
   },
   "avengers#2": {
     "tier": "worth_it",
-    "blurb": "The Hulk quits the team."
+    "blurb": "The Hulk quits the team.",
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/9/90/4e8f177a271eb/detail.webp"
   },
   "avengers#4": {
     "tier": "essential",
@@ -113,6 +120,7 @@
   "ffann#3": {
     "tier": "essential",
     "event": true,
-    "blurb": "The wedding of Reed and Sue - the whole universe shows up."
+    "blurb": "The wedding of Reed and Sue - the whole universe shows up.",
+    "cover_url": "https://cdn.marvel.com/u/prod/marvel/i/mg/b/80/5ad79a13aa41a/detail.webp"
   }
 }
